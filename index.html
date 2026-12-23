@@ -1193,6 +1193,13 @@
   });
 
   renderStars(); renderDepts(); renderIssues(); renderRequests(); renderModeTexts();
+  try {
+    var initialTab = new URLSearchParams(window.location.search).get("tab");
+    if (["feedback","request","offers","guide"].indexOf(initialTab) !== -1) {
+      setMode(initialTab);
+      setTimeout(scrollToCard, 60);
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
