@@ -596,7 +596,7 @@
     {key:"reception", ar:"الاستقبال", en:"Reception", es:"Recepción"},
     {key:"rooms", ar:"الغرف والصيانة", en:"Rooms & Maintenance", es:"Habitaciones y mantenimiento"},
     {key:"housekeeping", ar:"النظافة", en:"Housekeeping", es:"Limpieza"},
-    {key:"restaurant", ar:"الإفطار والمطعم", en:"Breakfast & Restaurant", es:"Desayuno y restaurante"},
+    {key:"restaurant", ar:"المطاعم والكافيهات", en:"Restaurants & Cafés", es:"Restaurantes y cafeterías"},
     {key:"pool", ar:"حمام السباحة والنادي الصحي", en:"Pool & Health Club", es:"Piscina y club de salud"},
     {key:"internet", ar:"الإنترنت", en:"Internet", es:"Internet"},
     {key:"bell", ar:"البيل كابتن", en:"Bell Captain", es:"Capitán de botones"},
@@ -626,10 +626,10 @@
     ],
     restaurant: [
       {key:"breakfast_quality", ar:"جودة الإفطار", en:"Breakfast quality", es:"Calidad del desayuno"},
+      {key:"food_quality", ar:"جودة الأكل", en:"Food quality", es:"Calidad de la comida"},
       {key:"food_variety", ar:"تنوع الأصناف", en:"Food variety", es:"Variedad de platos"},
       {key:"slow_service", ar:"بطء الخدمة", en:"Slow service", es:"Servicio lento"},
-      {key:"pool_food", ar:"أكل حمام السباحة", en:"Pool food", es:"Comida de la piscina"},
-      {key:"praise_breakfast", ar:"إشادة بالإفطار", en:"Praise for breakfast", es:"Elogio al desayuno"}
+      {key:"praise_food_service", ar:"إشادة بالأكل أو الخدمة", en:"Praise for food or service", es:"Elogio a la comida o al servicio"}
     ],
     pool: [
       {key:"pool_service", ar:"بطء خدمة حمام السباحة", en:"Slow pool service", es:"Servicio lento en la piscina"},
@@ -727,6 +727,7 @@
     detailsLabelReq: {ar:"اكتب طلبك أو أي تفاصيل (اختياري)", en:"Write your request or any details (optional)", es:"Escriba su solicitud o cualquier detalle (opcional)"},
     detailsPhFb: {ar:"مثال: التكييف ضعيف، أو الوسادة مش مريحة، أو الاستقبال كان بطيء وقت الوصول…", en:"Example: the AC is weak, the pillow is uncomfortable, or check-in was slow…", es:"Ejemplo: el aire acondicionado es débil, la almohada es incómoda o el registro de entrada fue lento…"},
     detailsPhReq: {ar:"مثال: تنضيف الغرفة بعد الساعة 2…", en:"Example: clean the room after 2 pm…", es:"Ejemplo: limpiar la habitación después de las 14:00…"},
+    detailsPhRestaurant: {ar:"مثال: اكتب اسم المطعم أو الكافيه وإيه اللي حصل…", en:"Example: write the restaurant or café name and what happened…", es:"Ejemplo: escriba el nombre del restaurante o la cafetería y qué ocurrió…"},
     sendReqBtn: {ar:"إرسال الطلب", en:"Send request", es:"Enviar solicitud"},
     errRequest: {ar:"اختار حاجة من الطلبات أو اكتب طلبك تحت الأول.", en:"Please pick an item above or write your request below first.", es:"Primero elija un artículo o escriba su solicitud abajo."},
     successTitle: {ar:"شكرًا ليك! وصلتنا ملاحظتك", en:"Thank you! We received your feedback", es:"¡Gracias! Recibimos su comentario"},
@@ -807,6 +808,7 @@
   }
 
   function renderIssues(){
+    if (mode === "feedback") $("details").setAttribute("placeholder", (dept === "restaurant" ? T.detailsPhRestaurant : T.detailsPhFb)[lang]);
     if (mode !== "feedback" || !dept){ issueBox.className = ""; return; }
     issueBox.className = "show";
     issueChips.innerHTML = "";
