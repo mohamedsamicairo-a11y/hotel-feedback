@@ -62,9 +62,10 @@
   .hotel-name{font-family:"Amiri",serif;font-size:clamp(25px,5vw,34px);line-height:1.25;margin:10px 0 0;font-weight:700;color:var(--brand)}
   html[lang="en"] .hotel-name, html[lang="es"] .hotel-name{font-family:"Marcellus",serif;letter-spacing:.02em}
   .hotel-sub{color:#3d4a55;margin:2px 0 0;font-size:15px}
-  .hero h1{font-size:clamp(21px,4.2vw,28px);margin:14px auto 0;line-height:1.45;font-weight:700}
+  .hero h1{font-size:clamp(20px,3.9vw,26px);margin:12px auto 0;line-height:1.4;font-weight:700}
+  .hero-thanks{margin:5px auto 0;color:#465865;font-size:15px;font-weight:400;line-height:1.5}
   .hero p.lead{margin:0 auto;color:#35424d;max-width:640px;font-size:16.5px}
-  .lang-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
+  .lang-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;justify-content:center}
   .lang-btn{
     min-height:40px;padding:8px 20px;border-radius:999px;border:1px solid rgba(74,79,84,.45);
     background:rgba(255,255,255,.35);color:#333a42;font-weight:600;
@@ -114,8 +115,7 @@
   textarea{min-height:104px;resize:vertical}
   textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   input.invalid{border-color:var(--danger);background:var(--danger-soft)}
-  .checkline{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
-  .checkline input{width:22px;height:22px;margin-top:3px;accent-color:var(--brand-2);flex:none}
+  .delivery-note{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center;color:var(--muted);font-size:14.5px;margin-bottom:18px}
   .error{display:none;background:var(--danger-soft);color:var(--danger);border-radius:12px;padding:11px 14px;font-weight:600;margin-bottom:14px}
   .error.show{display:block}
   .submit{
@@ -285,6 +285,7 @@
     <p class="hotel-name" data-ar="فندق سفير القاهرة" data-en="Safir Hotel Cairo" data-es="Safir Hotel Cairo">فندق سفير القاهرة</p>
 
     <h1 data-ar="رأيك يهمنا، وطلبك يوصلنا على طول" data-en="Your feedback matters — and your requests reach us right away" data-es="Su opinión nos importa y sus solicitudes nos llegan de inmediato">رأيك يهمنا، وطلبك يوصلنا على طول</h1>
+    <p class="hero-thanks" data-ar="شكرًا لثقتك، وسعداء بوجودك معانا" data-en="Thank you for your trust — we're glad you're with us" data-es="Gracias por su confianza; nos alegra tenerle con nosotros">شكرًا لثقتك، وسعداء بوجودك معانا</p>
 
     <div class="lang-row" role="group" aria-label="Language">
       <button type="button" class="lang-btn" id="langAr" aria-pressed="true">العربية</button>
@@ -348,7 +349,7 @@
 
         <div style="margin-bottom:18px">
           <label class="field" for="details" id="detailsLabel">اكتب ملاحظتك بكلامك (اختياري)</label>
-          <textarea id="details" placeholder="مثال: التكييف ضعيف، أو الوسادة مش مريحة، أو الاستقبال كان بطيء وقت الوصول…"></textarea>
+          <textarea id="details" placeholder="اكتب إيه حصل وامتى، لو حابب تضيف تفاصيل…"></textarea>
         </div>
 
         <div style="margin-bottom:16px">
@@ -357,16 +358,15 @@
                  data-ar-ph="مثال: 512" data-en-ph="Example: 512" data-es-ph="Ejemplo: 512" placeholder="مثال: 512">
         </div>
 
-        <label class="checkline" id="followWrap" style="margin-bottom:18px">
-          <input type="checkbox" id="followUp">
-          <span data-ar="أوافق إن الفندق يتواصل معايا لحل المشكلة قبل المغادرة"
-                data-en="I agree the hotel may contact me to resolve this before checkout" data-es="Acepto que el hotel se ponga en contacto conmigo para resolver esto antes de la salida">أوافق إن الفندق يتواصل معايا لحل المشكلة قبل المغادرة</span>
-        </label>
+        <div class="delivery-note" id="deliveryNote"
+             data-ar="ملاحظتك توصل لإدارة الفندق والقسم المسؤول مباشرة."
+             data-en="Your feedback goes directly to hotel management and the responsible department."
+             data-es="Su comentario llega directamente a la dirección del hotel y al departamento responsable.">ملاحظتك توصل لإدارة الفندق والقسم المسؤول مباشرة.</div>
 
         <button type="submit" class="submit" id="submitBtn">إرسال الملاحظة</button>
         <p class="privacy"
-           data-ar="ملاحظتك أو طلبك يوصل لإدارة الفندق والقسم المسؤول مباشرة، وبياناتك بتستخدم بس للمتابعة."
-           data-en="Your feedback or request goes directly to hotel management and the responsible department, and your details are used only to follow up." data-es="Su comentario o solicitud llega directamente a la dirección del hotel y al departamento responsable, y sus datos se utilizan solo para el seguimiento.">ملاحظتك أو طلبك يوصل لإدارة الفندق والقسم المسؤول مباشرة، وبياناتك بتستخدم بس للمتابعة.</p>
+           data-ar="بياناتك بتستخدم للتعامل مع ملاحظتك أو طلبك بس."
+           data-en="Your details are used only to handle your feedback or request." data-es="Sus datos se utilizan solo para atender su comentario o solicitud.">بياناتك بتستخدم للتعامل مع ملاحظتك أو طلبك بس.</p>
       </form>
 
       <!-- Offers -->
@@ -680,11 +680,11 @@
     errBoth: {ar:"اختار التقييم بالنجوم والقسم المسؤول الأول.", en:"Please choose a star rating and a department first.", es:"Primero elija la calificación con estrellas y el departamento."},
     errRating: {ar:"اختار التقييم بالنجوم الأول.", en:"Please choose a star rating first.", es:"Primero elija la calificación con estrellas."},
     errDept: {ar:"اختار القسم المسؤول عن ملاحظتك.", en:"Please choose the department for your feedback.", es:"Elija el departamento al que se refiere su comentario."},
-    errRoom: {ar:"اكتب رقم الغرفة الأول، ده إجباري عشان نقدر نتابع ملاحظتك.", en:"Please enter your room number first — it's required so we can follow up.", es:"Primero escriba su número de habitación: es obligatorio para poder dar seguimiento a su comentario."},
-    successLow: {ar:"آسفين إن إقامتك ما كانتش على المستوى المطلوب. ملاحظتك اتحولت لتنبيه عاجل للقسم المسؤول عشان يتلحق الحل قبل مغادرتك.",
-                 en:"Sorry the experience fell short. Your note became an urgent alert to the responsible department so it can be fixed before you leave.", es:"Lamentamos que la experiencia no haya estado a la altura. Su comentario se convirtió en una alerta urgente para el departamento responsable, para resolverlo antes de su salida."},
-    successMid: {ar:"شكرًا لصراحتك. ملاحظتك وصلت للقسم المسؤول وهيتابعها عشان زيارتك الجاية تبقى أحسن.",
-                 en:"Thanks for your honesty. Your note reached the responsible department and will be followed up.", es:"Gracias por su sinceridad. Su comentario llegó al departamento responsable, que le dará seguimiento."},
+    errRoom: {ar:"اكتب رقم الغرفة عشان القسم يعرف الملاحظة أو الطلب يخص أنهي غرفة.", en:"Please enter your room number so the department knows which room this is about.", es:"Escriba su número de habitación para que el departamento sepa a qué habitación se refiere."},
+    successLow: {ar:"آسفين إن إقامتك ما كانتش على المستوى المطلوب. شكرًا لصراحتك، وملاحظتك وصلت لإدارة الفندق والقسم المسؤول.",
+                 en:"Sorry your stay fell short. Thank you for telling us — your feedback has reached hotel management and the responsible department.", es:"Lamentamos que su estancia no haya estado a la altura. Gracias por contárnoslo; su comentario llegó a la dirección del hotel y al departamento responsable."},
+    successMid: {ar:"شكرًا لصراحتك. ملاحظتك وصلت لإدارة الفندق والقسم المسؤول.",
+                 en:"Thank you for your honesty. Your feedback has reached hotel management and the responsible department.", es:"Gracias por su sinceridad. Su comentario llegó a la dirección del hotel y al departamento responsable."},
     successHigh: {ar:"سعداء إن إقامتك عجبتك! إشادتك وصلت للفريق، وهي دي الحاجة اللي بتخليهم يكملوا بنفس المستوى.",
                   en:"Glad you enjoyed your stay! Your praise reached the team — it keeps them at this level.", es:"¡Nos alegra que haya disfrutado su estancia! Su elogio llegó al equipo: es lo que los motiva a mantener este nivel."},
     reviewInviteTitle: {ar:"يسعدنا تشارك تجربتك برّه كمان", en:"Would you share your experience publicly too?", es:"¿Compartiría también su experiencia en público?"},
@@ -701,11 +701,8 @@
     rowIssues: {ar:"الموضوعات", en:"Topics", es:"Temas"},
     rowDetails: {ar:"ملاحظة النزيل", en:"Guest note", es:"Comentario del huésped"},
     rowRoom: {ar:"رقم الغرفة", en:"Room", es:"Habitación"},
-    rowFollow: {ar:"متابعة قبل المغادرة", en:"Follow up before checkout", es:"Seguimiento antes de la salida"},
     rowPriority: {ar:"الأولوية", en:"Priority", es:"Prioridad"},
     rowTime: {ar:"وقت الاستلام", en:"Received at", es:"Recibido a las"},
-    yes: {ar:"أيوه، النزيل موافق", en:"Yes, guest agreed", es:"Sí, el huésped aceptó"},
-    no: {ar:"لا", en:"No", es:"No"},
     none: {ar:"—", en:"—", es:"—"},
     prioHigh: {ar:"عاجلة — تنبيه فوري", en:"Urgent — instant alert", es:"Urgente — alerta inmediata"},
     prioMid: {ar:"متوسطة — متابعة في نفس اليوم", en:"Medium — same-day follow-up", es:"Media — seguimiento el mismo día"},
@@ -725,7 +722,7 @@
     cardSubGuide: {ar:"أماكن خدمات الفندق ومواعيدها", en:"Hotel places and service hours", es:"Lugares y horarios del hotel"},
     detailsLabelFb: {ar:"اكتب ملاحظتك بكلامك (اختياري)", en:"Tell us in your own words (optional)", es:"Cuéntenos con sus propias palabras (opcional)"},
     detailsLabelReq: {ar:"اكتب طلبك أو أي تفاصيل (اختياري)", en:"Write your request or any details (optional)", es:"Escriba su solicitud o cualquier detalle (opcional)"},
-    detailsPhFb: {ar:"مثال: التكييف ضعيف، أو الوسادة مش مريحة، أو الاستقبال كان بطيء وقت الوصول…", en:"Example: the AC is weak, the pillow is uncomfortable, or check-in was slow…", es:"Ejemplo: el aire acondicionado es débil, la almohada es incómoda o el registro de entrada fue lento…"},
+    detailsPhFb: {ar:"اكتب إيه حصل وامتى، لو حابب تضيف تفاصيل…", en:"Tell us what happened and when, if you'd like to add details…", es:"Cuéntenos qué ocurrió y cuándo, si desea añadir detalles…"},
     detailsPhReq: {ar:"مثال: تنضيف الغرفة بعد الساعة 2…", en:"Example: clean the room after 2 pm…", es:"Ejemplo: limpiar la habitación después de las 14:00…"},
     detailsPhRestaurant: {ar:"مثال: اكتب اسم المطعم أو الكافيه وإيه اللي حصل…", en:"Example: write the restaurant or café name and what happened…", es:"Ejemplo: escriba el nombre del restaurante o la cafetería y qué ocurrió…"},
     sendReqBtn: {ar:"إرسال الطلب", en:"Send request", es:"Enviar solicitud"},
@@ -884,7 +881,7 @@
     $("cardTitle").textContent = (isGuide ? T.cardTitleGuide : isOffers ? T.cardTitleOffers : isReq ? T.cardTitleReq : T.cardTitleFb)[lang];
     $("cardSub").textContent = (isGuide ? T.cardSubGuide : isOffers ? T.cardSubOffers : isReq ? T.cardSubReq : T.cardSubFb)[lang];
     $("detailsLabel").textContent = (isReq ? T.detailsLabelReq : T.detailsLabelFb)[lang];
-    $("details").setAttribute("placeholder", (isReq ? T.detailsPhReq : T.detailsPhFb)[lang]);
+    $("details").setAttribute("placeholder", (isReq ? T.detailsPhReq : (dept === "restaurant" ? T.detailsPhRestaurant : T.detailsPhFb))[lang]);
     $("submitBtn").textContent = (isReq ? T.sendReqBtn : T.sendBtn)[lang];
     var sm = submittedMode || mode;
     $("copyBtn").textContent = (sm === "request" ? T.copyReq : T.copyFb)[lang];
@@ -906,7 +903,7 @@
     $("starsBox").hidden = m !== "feedback";
     $("deptBox").hidden = m !== "feedback";
     $("requestBox").hidden = m !== "request";
-    $("followWrap").hidden = m !== "feedback";
+    $("deliveryNote").hidden = m !== "feedback";
     $("offersBox").hidden = m !== "offers";
     $("guideBox").hidden = m !== "guide";
     if (m === "offers" || m === "guide"){
@@ -981,7 +978,6 @@
     hideError();
 
     var details = $("details").value.trim();
-    var follow = $("followUp").checked;
     var issueKeys = Object.keys(issues);
     var issueNames = issueKeys.map(function(k){ return issueName(dept, k); });
 
@@ -1015,13 +1011,11 @@
       ];
     } else {
       rows = [
-        [T.rowPriority[lang], '<span class="prio ' + prioClass + '">' + esc(prio) + "</span>"],
         [T.rowRating[lang], esc(rating + " / 5 — " + T.starLabels[lang][rating])],
         [T.rowDept[lang], esc(deptName(dept))],
         [T.rowIssues[lang], esc(issueNames.length ? issueNames.join(sep) : T.none[lang])],
         [T.rowDetails[lang], esc(details || T.none[lang])],
         [T.rowRoom[lang], esc(room)],
-        [T.rowFollow[lang], esc(follow ? T.yes[lang] : T.no[lang])],
         [T.rowTime[lang], esc(timeStr)]
       ];
     }
@@ -1058,7 +1052,6 @@
         "الموضوع": reqNamesAr.length ? reqNamesAr.join("، ") : "طلب مكتوب من النزيل",
         "رقم الغرفة": room,
         "ملاحظة النزيل": details || "—",
-        "متابعة قبل المغادرة": "—",
         "وقت الاستلام": receivedAt,
         "رقم المرجع": tid,
         "لغة النزيل": guestLang
@@ -1080,7 +1073,6 @@
         "الموضوع": issueNamesAr.length ? issueNamesAr.join("، ") : "—",
         "رقم الغرفة": room,
         "ملاحظة النزيل": details || "—",
-        "متابعة قبل المغادرة": follow ? T.yes.ar : T.no.ar,
         "وقت الاستلام": receivedAt,
         "رقم المرجع": tid,
         "لغة النزيل": guestLang
@@ -1134,7 +1126,6 @@
     $("copyCommentMsg").hidden = true;
     $("copyCommentMsg").textContent = "";
     $("details").value = ""; $("room").value = ""; $("room").classList.remove("invalid");
-    $("followUp").checked = false;
     renderStars(); renderDepts(); renderIssues(); renderRequests(); renderModeTexts(); hideError();
     $("success").className = "";
     $("feedbackForm").style.display = "";
