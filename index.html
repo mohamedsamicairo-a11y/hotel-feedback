@@ -131,8 +131,9 @@
   /* Mode switch: feedback vs room request */
   .mode-switch{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
   .mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:5px}
-  #modeFeedback{flex-direction:row;justify-content:flex-start;text-align:start;gap:14px;padding:14px 20px;min-height:76px;border-radius:16px;background:var(--brand);color:rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(74,79,84,.28)}
+  #modeFeedback{flex-direction:row;justify-content:center;text-align:center;gap:14px;padding:14px 20px;min-height:76px;border-radius:16px;background:var(--brand);color:rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(74,79,84,.28)}
   #modeFeedback svg{width:32px;height:32px;color:var(--brand-blue)}
+  #modeFeedback .mt{align-items:center}
   #modeFeedback .mt b{font-size:21px;color:#fff}
   #modeFeedback .mt small{font-size:13.5px}
   #modeFeedback[aria-selected="false"]{background:var(--accent-soft);color:var(--muted);box-shadow:none}
