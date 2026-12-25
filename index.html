@@ -224,14 +224,14 @@
   .channel .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;direction:ltr}
   .channel b{font-size:15.5px;direction:ltr;text-align:left}
   html[lang="ar"] .channel b{text-align:right}
-  .weekly{background:#fdfaf3;border:1px solid #e3d3b8;color:#3d3226;padding:26px 20px 20px}
-  .weekly .kicker{color:#96662f}
-  .weekly h3{color:#5d3a17}
+  .weekly{background:linear-gradient(180deg,#2e160a,#160b04);border:1px solid #8a5a2b;color:#fff8ea;padding:26px 20px 20px;box-shadow:0 18px 42px rgba(58,32,12,.24)}
+  .weekly .kicker{color:#e8c98a}
+  .weekly h3{color:#fff8ea}
   .weekly-list{display:grid;gap:10px;margin-top:16px}
-  .weekly-item{background:#fff;border:1px solid #e8dcc4;border-radius:14px;padding:13px 15px}
-  .weekly-item b{display:block;font-size:16px;color:#5d3a17;line-height:1.5}
-  .weekly-item p{margin:2px 0 0;color:#6b5b45;font-size:14px;line-height:1.7}
-  .weekly-item .wprice{font-weight:800;color:#96662f}
+  .weekly-item{background:rgba(255,248,234,.07);border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:13px 15px}
+  .weekly-item b{display:block;font-size:16px;color:#fff8ea;line-height:1.5}
+  .weekly-item p{margin:2px 0 0;color:#d9c6a8;font-size:14px;line-height:1.7}
+  .weekly-item .wprice{font-weight:800;color:#e8c98a}
 
   /* Offers: New Year's Eve golden-brown fireworks + dinner menu */
   .offer{border-radius:20px;overflow:hidden;margin-bottom:16px}
@@ -344,6 +344,21 @@
 
   footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:34px}
   @media (prefers-reduced-motion: reduce){ *{transition:none!important;scroll-behavior:auto} }
+
+  .offer.menu{background:linear-gradient(180deg,#2e160a,#160b04);border:1px solid #8a5a2b;color:#fff8ea;box-shadow:0 18px 42px rgba(58,32,12,.24)}
+  .menu .kicker{color:#e8c98a}
+  .menu h3{color:#fff8ea}
+  .menu .rule{color:#e8c98a}
+  .menu .rule::before,.menu .rule::after{background:rgba(232,201,138,.45)}
+  .served{color:#d9c6a8}
+  .served b{color:#e8c98a}
+  .course h4{color:#e8c98a}
+  .course h4::after{background:rgba(232,201,138,.35)}
+  .dish b{color:#fff8ea}
+  .dish p{color:#d9c6a8}
+  .or-divider{color:#e8c98a}
+  .or-divider::before,.or-divider::after{background:rgba(232,201,138,.35)}
+  .booking-note{background:linear-gradient(180deg,#2e160a,#160b04);border:1px solid #8a5a2b;color:#e8c98a}
 </style>
 </head>
 <body>
