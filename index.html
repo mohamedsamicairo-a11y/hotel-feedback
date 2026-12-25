@@ -184,6 +184,55 @@
   .guide-item b{display:block;font-size:16px;line-height:1.5}
   .guide-item p{margin:1px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
 
+
+  /* Menus + TV channels accordions inside guest guide */
+  .guide-acc{margin-top:12px;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
+  .guide-acc:first-child{margin-top:2px}
+  .guide-acc .guide-floor:first-child{margin-top:6px}
+  .guide-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;font-size:17.5px;font-weight:800;color:var(--brand)}
+  .guide-acc>summary .acc-img{width:132px;height:100px;object-fit:cover;border-radius:14px;flex:none;display:block}
+  @media (max-width:520px){.guide-acc>summary{gap:10px;padding:11px;font-size:16.5px}.guide-acc>summary .acc-img{width:118px;height:92px}}
+  .guide-acc>summary::-webkit-details-marker{display:none}
+  .guide-acc>summary .acc-sub{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:1px}
+  .guide-acc>summary .chev{margin-inline-start:auto;flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .2s}
+  .guide-acc[open]>summary .chev{transform:rotate(180deg)}
+  .acc-body{padding:2px 14px 16px}
+  .menu-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  @media (max-width:520px){.menu-choices{grid-template-columns:1fr 1fr 1fr;gap:7px}}
+  .menu-choice{border:1.5px solid var(--line);background:var(--surface-2);border-radius:15px;padding:0 0 10px;overflow:hidden;text-align:center;font-weight:800;font-size:14.5px;line-height:1.35;color:var(--ink)}
+  .menu-choice img{width:100%;height:86px;object-fit:cover;display:block;margin-bottom:8px}
+  .menu-choice small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px;padding:0 4px}
+  .menu-choice[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .menu-panel{margin-top:14px}
+  .menu-head{border-radius:15px;overflow:hidden;border:1px solid var(--line)}
+  .menu-head img{width:100%;height:190px;object-fit:cover;display:block}
+  .menu-head-text{padding:13px 15px;background:var(--surface-2)}
+  .menu-head-text b{font-size:18px;color:var(--brand)}
+  .menu-head-text p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65}
+  .menu-section{margin-top:20px}
+  .menu-section h4{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:15.5px;margin:0 0 6px}
+  .menu-section h4::after{content:"";flex:1;height:1px;background:var(--line)}
+  .menu-item{display:flex;gap:14px;align-items:baseline;padding:9px 2px;border-top:1px dashed var(--line)}
+  .menu-item:first-of-type{border-top:0}
+  .menu-item .mi-text{flex:1;min-width:0}
+  .menu-item b{font-size:15.5px;line-height:1.45}
+  .menu-item p{margin:1px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+  .menu-price{flex:none;font-weight:800;color:var(--brand);font-size:14.5px;white-space:nowrap}
+  .menu-note{margin-top:18px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:11px 14px;color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+  .channel-list{display:grid;gap:8px}
+  .channel{display:flex;align-items:center;gap:13px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:11px 14px}
+  .channel .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;direction:ltr}
+  .channel b{font-size:15.5px;direction:ltr;text-align:left}
+  html[lang="ar"] .channel b{text-align:right}
+  .weekly{background:#fdfaf3;border:1px solid #e3d3b8;color:#3d3226;padding:26px 20px 20px}
+  .weekly .kicker{color:#96662f}
+  .weekly h3{color:#5d3a17}
+  .weekly-list{display:grid;gap:10px;margin-top:16px}
+  .weekly-item{background:#fff;border:1px solid #e8dcc4;border-radius:14px;padding:13px 15px}
+  .weekly-item b{display:block;font-size:16px;color:#5d3a17;line-height:1.5}
+  .weekly-item p{margin:2px 0 0;color:#6b5b45;font-size:14px;line-height:1.7}
+  .weekly-item .wprice{font-weight:800;color:#96662f}
+
   /* Offers: New Year's Eve golden-brown fireworks + dinner menu */
   .offer{border-radius:20px;overflow:hidden;margin-bottom:16px}
   .nye{
@@ -338,11 +387,11 @@
         </button>
         <button type="button" class="mode-btn" id="modeOffers" role="tab" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5V20h14v-7.5"/><path d="M3.5 8.5h17v4h-17z"/><path d="M12 8.5V20"/><path d="M12 8.5c-3.6.2-4.6-1.6-3.9-3.2.6-1.4 3-1 3.9 3.2zm0 0c3.6.2 4.6-1.6 3.9-3.2-.6-1.4-3-1-3.9 3.2z"/></svg>
-          <span class="mt"><b data-ar="عروضنا" data-en="Our offers" data-es="Nuestras ofertas">عروضنا</b><small data-ar="ليلة رأس السنة" data-en="New Year's Eve" data-es="Nochevieja">ليلة رأس السنة</small></span>
+          <span class="mt"><b data-ar="عروضنا" data-en="Our offers" data-es="Nuestras ofertas">عروضنا</b><small data-ar="رأس السنة وبرنامج الأسبوع" data-en="New Year's Eve &amp; weekly program" data-es="Nochevieja y programa semanal">رأس السنة وبرنامج الأسبوع</small></span>
         </button>
         <button type="button" class="mode-btn" id="modeGuide" role="tab" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
-          <span class="mt"><b data-ar="معلومات تهمك" data-en="Guest guide" data-es="Información útil">معلومات تهمك</b><small data-ar="أماكن ومواعيد" data-en="Places &amp; hours" data-es="Lugares y horarios">أماكن ومواعيد</small></span>
+          <span class="mt"><b data-ar="معلومات تهمك" data-en="Guest guide" data-es="Información útil">معلومات تهمك</b><small data-ar="أماكن، منيو وقنوات" data-en="Places, menus &amp; channels" data-es="Lugares, menús y canales">أماكن، منيو وقنوات</small></span>
         </button>
         </div>
       </div>
@@ -471,6 +520,39 @@
            data-en="For reservations, please visit Reception"
            data-es="Para reservar, diríjase a Recepción">للحجز، يرجى التوجه إلى الريسبشن</p>
 
+
+        <article class="offer weekly">
+          <p class="kicker" data-ar="برنامج الأسبوع" data-en="Weekly Program" data-es="Programa semanal">برنامج الأسبوع</p>
+          <h3 data-ar="سهرات وبوفيهات الأسبوع" data-en="This Week's Nights &amp; Buffets" data-es="Noches y bufés de la semana">سهرات وبوفيهات الأسبوع</h3>
+          <div class="rule" aria-hidden="true">✦</div>
+          <div class="weekly-list">
+            <div class="weekly-item">
+              <b data-ar="سهرات خطوتكم عزيزة" data-en="Khatwatukum Aziza Nights" data-es="Noches en Khatwatukum Aziza">سهرات خطوتكم عزيزة</b>
+              <p data-ar="الثلاثاء والأربعاء والسبت: تخت شرقي. الخميس: مطربة وراقصة شرقية. الجمعة: مطربة. من 10 مساءً إلى 1 صباحًا، والشيشة متاحة من 10 مساءً."
+                 data-en="Tuesday, Wednesday &amp; Saturday: Oriental Takht. Thursday: live singer &amp; belly dancer. Friday: live singer. 10:00 p.m.–1:00 a.m., shisha available from 10:00 p.m."
+                 data-es="Martes, miércoles y sábado: takht oriental. Jueves: cantante en vivo y bailarina oriental. Viernes: cantante en vivo. De 22:00 a 1:00, shisha desde las 22:00.">الثلاثاء والأربعاء والسبت: تخت شرقي. الخميس: مطربة وراقصة شرقية. الجمعة: مطربة. من 10 مساءً إلى 1 صباحًا، والشيشة متاحة من 10 مساءً.</p>
+            </div>
+            <div class="weekly-item">
+              <b data-ar="باربكيو بلو بول — كل جمعة" data-en="Bleu Pool BBQ — Every Friday" data-es="Barbacoa en Bleu Pool — cada viernes">باربكيو بلو بول — كل جمعة</b>
+              <p><span data-ar="بوفيه باربكيو على حمام السباحة من 2 إلى 5 عصرًا." data-en="Poolside BBQ buffet from 2:00 to 5:00 p.m." data-es="Bufé de barbacoa junto a la piscina de 14:00 a 17:00.">بوفيه باربكيو على حمام السباحة من 2 إلى 5 عصرًا.</span>
+              <span class="wprice" data-ar="1000 جنيه ++ للفرد" data-en="EGP 1,000++ per person" data-es="1.000 EGP++ por persona">1000 جنيه ++ للفرد</span>
+              <span data-ar="(قبل الخدمة والضريبة)" data-en="(before service charge and taxes)" data-es="(antes de servicio e impuestos)">(قبل الخدمة والضريبة)</span></p>
+            </div>
+            <div class="weekly-item">
+              <b data-ar="بوفيهات مطعم بالمز" data-en="Palm's Restaurant Buffets" data-es="Bufés del restaurante Palm's">بوفيهات مطعم بالمز</b>
+              <p data-ar="الإفطار يوميًا من 6 إلى 11 صباحًا — 850 جنيه. الغداء من 1 إلى 4 عصرًا — 1450 جنيه. العشاء من 7 إلى 11 مساءً — 1450 جنيه."
+                 data-en="Breakfast daily 6:00–11:00 a.m. — EGP 850. Lunch 1:00–4:00 p.m. — EGP 1,450. Dinner 7:00–11:00 p.m. — EGP 1,450."
+                 data-es="Desayuno diario de 6:00 a 11:00 — 850 EGP. Almuerzo de 13:00 a 16:00 — 1.450 EGP. Cena de 19:00 a 23:00 — 1.450 EGP.">الإفطار يوميًا من 6 إلى 11 صباحًا — 850 جنيه. الغداء من 1 إلى 4 عصرًا — 1450 جنيه. العشاء من 7 إلى 11 مساءً — 1450 جنيه.</p>
+            </div>
+            <div class="weekly-item">
+              <b data-ar="بيانو لونج" data-en="Piano Lounge" data-es="Piano Lounge">بيانو لونج</b>
+              <p data-ar="عازف بيانو أو جيتار أيام الأربعاء والخميس والجمعة، والكوربرت كافيه وبيانو لونج مفتوحين 24 ساعة."
+                 data-en="Pianist or guitarist on Wednesday, Thursday and Friday. Corporate Café &amp; Piano Lounge are open 24 hours."
+                 data-es="Pianista o guitarrista miércoles, jueves y viernes. Corporate Café y Piano Lounge abren las 24 horas.">عازف بيانو أو جيتار أيام الأربعاء والخميس والجمعة، والكوربرت كافيه وبيانو لونج مفتوحين 24 ساعة.</p>
+            </div>
+          </div>
+        </article>
+
         <p class="offers-note" data-ar="أي عرض جديد من الفندق هيظهر هنا على طول، تابعنا قبل إقامتك الجاية."
            data-en="New hotel offers will appear here right away — check back before your next stay."
            data-es="Las nuevas ofertas del hotel aparecerán aquí de inmediato: consúltelas antes de su próxima estancia.">أي عرض جديد من الفندق هيظهر هنا على طول، تابعنا قبل إقامتك الجاية.</p>
@@ -478,6 +560,14 @@
 
       <!-- Guest guide -->
       <div id="guideBox" hidden>
+        <details class="guide-acc" id="placesAcc">
+          <summary>
+            <img class="acc-img" src="guide-places.jpg" alt="">
+            <span><span data-ar="أماكن الفندق ومواعيدها" data-en="Hotel Places &amp; Hours" data-es="Lugares y horarios del hotel">أماكن الفندق ومواعيدها</span>
+            <span class="acc-sub" data-ar="الأدوار والخدمات" data-en="Floors and services" data-es="Plantas y servicios">الأدوار والخدمات</span></span>
+            <span class="chev" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="acc-body">
         <section class="guide-floor floor-l">
           <div class="guide-floor-head">
             <h3 data-ar="الدور الأرضي" data-en="Ground floor" data-es="Planta baja">الدور الأرضي</h3>
@@ -490,11 +580,11 @@
             </div></article>
             <article class="guide-item"><span class="guide-dot" aria-hidden="true"></span><div>
               <b data-ar="المطعم الشرقي خطوتكم عزيزة" data-en="Khatwatukum Aziza Oriental Restaurant" data-es="Restaurante oriental Khatwatukum Aziza">المطعم الشرقي خطوتكم عزيزة</b>
-              <p data-ar="مأكولات شرقية" data-en="Oriental cuisine" data-es="Cocina oriental">مأكولات شرقية</p>
+              <p data-ar="مأكولات شرقية. الأحد والاثنين من 2 ظهرًا إلى 11 مساءً، والثلاثاء إلى السبت من 2 ظهرًا إلى 1 صباحًا، والسهرة والشيشة من 10 مساءً" data-en="Oriental cuisine. Sun &amp; Mon 2:00–11:00 p.m., Tue to Sat 2:00 p.m.–1:00 a.m., entertainment and shisha from 10:00 p.m." data-es="Cocina oriental. Dom. y lun. de 14:00 a 23:00, de mar. a sáb. de 14:00 a 1:00, espectáculo y shisha desde las 22:00">مأكولات شرقية. الأحد والاثنين من 2 ظهرًا إلى 11 مساءً، والثلاثاء إلى السبت من 2 ظهرًا إلى 1 صباحًا، والسهرة والشيشة من 10 مساءً</p>
             </div></article>
             <article class="guide-item"><span class="guide-dot" aria-hidden="true"></span><div>
               <b data-ar="كوربرت كافيه وبيانو لونج" data-en="Corporate Café &amp; Piano Lounge" data-es="Corporate Café y Piano Lounge">كوربرت كافيه وبيانو لونج</b>
-              <p data-ar="مفتوح 24 ساعة" data-en="Open 24 hours" data-es="Abierto las 24 horas">مفتوح 24 ساعة</p>
+              <p data-ar="مفتوح 24 ساعة. عازف بيانو أو جيتار الأربعاء والخميس والجمعة" data-en="Open 24 hours. Pianist or guitarist on Wednesday, Thursday and Friday" data-es="Abierto las 24 horas. Pianista o guitarrista miércoles, jueves y viernes">مفتوح 24 ساعة. عازف بيانو أو جيتار الأربعاء والخميس والجمعة</p>
             </div></article>
             <article class="guide-item"><span class="guide-dot" aria-hidden="true"></span><div>
               <b data-ar="ماكينة الصراف الآلي" data-en="ATM" data-es="Cajero automático">ماكينة الصراف الآلي</b>
@@ -516,6 +606,10 @@
               <b data-ar="مكان مخصص للمدخنين" data-en="Designated smoking area" data-es="Zona habilitada para fumadores">مكان مخصص للمدخنين</b>
               <p data-ar="منطقة مخصصة للتدخين" data-en="Smoking area" data-es="Área para fumar">منطقة مخصصة للتدخين</p>
             </div></article>
+            <article class="guide-item"><span class="guide-dot" aria-hidden="true"></span><div>
+              <b data-ar="خدمة الغرف" data-en="Room service" data-es="Servicio de habitaciones">خدمة الغرف</b>
+              <p data-ar="أكل ومشروبات في غرفتك على مدار 24 ساعة، والطلب بالتليفون من الغرفة" data-en="Food and drinks in your room, 24 hours — order by phone from your room" data-es="Comida y bebidas en su habitación las 24 horas: pida por teléfono desde su habitación">أكل ومشروبات في غرفتك على مدار 24 ساعة، والطلب بالتليفون من الغرفة</p>
+            </div></article>
           </div>
         </section>
         <section class="guide-floor floor-m">
@@ -526,7 +620,7 @@
           <div class="guide-list">
             <article class="guide-item"><span class="guide-dot" aria-hidden="true"></span><div>
               <b data-ar="المطعم الرئيسي بالمز" data-en="Palm&#x27;s Main Restaurant" data-es="Restaurante principal Palm&#x27;s">المطعم الرئيسي بالمز</b>
-              <p data-ar="الإفطار يوميًا من 6 إلى 11 صباحًا" data-en="Breakfast daily from 6:00 to 11:00 a.m." data-es="Desayuno diario de 6:00 a 11:00.">الإفطار يوميًا من 6 إلى 11 صباحًا</p>
+              <p data-ar="بوفيه يوميًا: الإفطار من 6 إلى 11 صباحًا، الغداء من 1 إلى 4 عصرًا، العشاء من 7 إلى 11 مساءً" data-en="Daily buffet: breakfast 6:00–11:00 a.m., lunch 1:00–4:00 p.m., dinner 7:00–11:00 p.m." data-es="Bufé diario: desayuno de 6:00 a 11:00, almuerzo de 13:00 a 16:00, cena de 19:00 a 23:00">بوفيه يوميًا: الإفطار من 6 إلى 11 صباحًا، الغداء من 1 إلى 4 عصرًا، العشاء من 7 إلى 11 مساءً</p>
             </div></article>
           </div>
         </section>
@@ -541,8 +635,8 @@
               <p data-ar="السباحة من 8 صباحًا حتى غروب الشمس" data-en="Swimming from 8:00 a.m. until sunset" data-es="Horario de baño de 8:00 hasta la puesta del sol">السباحة من 8 صباحًا حتى غروب الشمس</p>
             </div></article>
             <article class="guide-item"><span class="guide-dot" aria-hidden="true"></span><div>
-              <b data-ar="كافيه ومطعم حمام السباحة" data-en="Pool Café &amp; Restaurant" data-es="Cafetería y restaurante de la piscina">كافيه ومطعم حمام السباحة</b>
-              <p data-ar="تقديم الأكل والمشروبات يستمر بعد غروب الشمس" data-en="Food and drinks continue to be served after sunset" data-es="El servicio de comida y bebidas continúa después de la puesta del sol">تقديم الأكل والمشروبات يستمر بعد غروب الشمس</p>
+              <b data-ar="بلو بول — كافيه ومطعم حمام السباحة" data-en="Bleu Pool — Pool Café &amp; Restaurant" data-es="Bleu Pool — Cafetería y restaurante de la piscina">بلو بول — كافيه ومطعم حمام السباحة</b>
+              <p data-ar="يوميًا من 8 صباحًا إلى 12 منتصف الليل. الأكل والمشروبات تستمر بعد غروب الشمس، والشيشة من 1 ظهرًا" data-en="Daily 8:00 a.m.–12:00 midnight. Food and drinks continue after sunset, shisha from 1:00 p.m." data-es="Todos los días de 8:00 a 24:00. Comida y bebidas continúan tras la puesta del sol, shisha desde las 13:00">يوميًا من 8 صباحًا إلى 12 منتصف الليل. الأكل والمشروبات تستمر بعد غروب الشمس، والشيشة من 1 ظهرًا</p>
             </div></article>
             <article class="guide-item"><span class="guide-dot" aria-hidden="true"></span><div>
               <b data-ar="النادي الصحي والجيم" data-en="Health Club &amp; Gym" data-es="Club de salud y gimnasio">النادي الصحي والجيم</b>
@@ -554,6 +648,69 @@
             </div></article>
           </div>
         </section>
+
+          </div>
+        </details>
+
+        <details class="guide-acc" id="menuAcc">
+          <summary>
+            <img class="acc-img" src="menu-khatwatukum.jpg" alt="">
+            <span><span data-ar="منيو المطاعم والكافيهات" data-en="Restaurant &amp; Café Menus" data-es="Menús de restaurantes y cafeterías">منيو المطاعم والكافيهات</span>
+            <span class="acc-sub" data-ar="الأصناف والأسعار" data-en="Items and prices" data-es="Platos y precios">الأصناف والأسعار</span></span>
+            <span class="chev" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="acc-body">
+            <div class="menu-choices" role="group" aria-label="Menus">
+              <button type="button" class="menu-choice" data-menu="khatwatukum" aria-expanded="false">
+                <img src="menu-khatwatukum.jpg" alt="" loading="lazy">
+                <span data-ar="خطوتكم عزيزة" data-en="Khatwatukum Aziza" data-es="Khatwatukum Aziza">خطوتكم عزيزة</span>
+                <small data-ar="أكل شرقي ومصري" data-en="Oriental &amp; Egyptian" data-es="Cocina oriental y egipcia">أكل شرقي ومصري</small>
+              </button>
+              <button type="button" class="menu-choice" data-menu="corporate" aria-expanded="false">
+                <img src="menu-cafes.jpg" alt="" loading="lazy">
+                <span data-ar="الكافيهات واللونج" data-en="Cafés &amp; Lounge" data-es="Cafeterías y lounge">الكافيهات واللونج</span>
+                <small data-ar="كوربرت كافيه وبيانو لونج وكافيه حمام السباحة، منيو واحد" data-en="Corporate Café, Piano Lounge &amp; pool café — one menu" data-es="Corporate Café, Piano Lounge y cafetería de la piscina: un solo menú">كوربرت كافيه وبيانو لونج وكافيه حمام السباحة، منيو واحد</small>
+              </button>
+              <button type="button" class="menu-choice" data-menu="beverages" aria-expanded="false">
+                <img src="menu-beverages.jpg" alt="" loading="lazy">
+                <span data-ar="المشروبات" data-en="Beverages" data-es="Bebidas">المشروبات</span>
+                <small data-ar="نفس المشروبات والأسعار في الفندق كله" data-en="Same drinks and prices across the hotel" data-es="Las mismas bebidas y precios en todo el hotel">نفس المشروبات والأسعار في الفندق كله</small>
+              </button>
+            </div>
+            <div class="menu-panel" id="menuPanel" hidden></div>
+          </div>
+        </details>
+
+        <details class="guide-acc" id="channelsAcc">
+          <summary>
+            <img class="acc-img" src="guide-tv.jpg" alt="">
+            <span><span data-ar="قنوات التلفزيون" data-en="TV Channels" data-es="Canales de TV">قنوات التلفزيون</span>
+            <span class="acc-sub" data-ar="رقم القناة على الريموت" data-en="Channel number on the remote" data-es="Número del canal en el mando">رقم القناة على الريموت</span></span>
+            <span class="chev" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="acc-body">
+            <div class="channel-list">
+            <div class="channel"><span class="num">1</span><b>beIN Sports 1</b></div>
+            <div class="channel"><span class="num">2</span><b>ON Sport</b></div>
+            <div class="channel"><span class="num">3</span><b>MBC Masr</b></div>
+            <div class="channel"><span class="num">4</span><b>Al Nahar</b></div>
+            <div class="channel"><span class="num">5</span><b>CBC</b></div>
+            <div class="channel"><span class="num">6</span><b>DMC</b></div>
+            <div class="channel"><span class="num">7</span><b>Al Hayat</b></div>
+            <div class="channel"><span class="num">8</span><b>Rotana Cinema</b></div>
+            <div class="channel"><span class="num">9</span><b>MBC 2</b></div>
+            <div class="channel"><span class="num">10</span><b>Dubai One</b></div>
+            <div class="channel"><span class="num">11</span><b>National Geographic Abu Dhabi</b></div>
+            <div class="channel"><span class="num">12</span><b>Cartoon Network Arabic</b></div>
+            <div class="channel"><span class="num">13</span><b>Spacetoon</b></div>
+            <div class="channel"><span class="num">14</span><b>Al Jazeera</b></div>
+            <div class="channel"><span class="num">15</span><b>BBC News</b></div>
+            </div>
+            <p class="menu-note" data-ar="أرقام القنوات للعرض التجريبي، وتتحدث بالقائمة الرسمية قبل التشغيل."
+               data-en="Channel numbers are shown for demonstration and will be updated with the official list before launch."
+               data-es="Los números de canal se muestran como demostración y se actualizarán con la lista oficial antes del lanzamiento.">أرقام القنوات للعرض التجريبي، وتتحدث بالقائمة الرسمية قبل التشغيل.</p>
+          </div>
+        </details>
       </div>
 
       <!-- Success -->
@@ -752,7 +909,7 @@
     cardTitleOffers: {ar:"عروض الفندق", en:"Hotel offers", es:"Ofertas del hotel"},
     cardSubOffers: {ar:"فعاليات وعروض الفندق، وبتتحدث أول بأول.", en:"Hotel events and offers, updated as they come.", es:"Eventos y ofertas del hotel, actualizados al momento."},
     cardTitleGuide: {ar:"معلومات تهمك", en:"Guest guide", es:"Información útil"},
-    cardSubGuide: {ar:"أماكن خدمات الفندق ومواعيدها", en:"Hotel places and service hours", es:"Lugares y horarios del hotel"},
+    cardSubGuide: {ar:"أماكن خدمات الفندق، المنيو والقنوات", en:"Hotel places, menus and TV channels", es:"Lugares del hotel, menús y canales de TV"},
     detailsLabelFb: {ar:"اكتب ملاحظتك بكلامك (اختياري)", en:"Tell us in your own words (optional)", es:"Cuéntenos con sus propias palabras (opcional)"},
     detailsLabelReq: {ar:"اكتب طلبك أو أي تفاصيل (اختياري)", en:"Write your request or any details (optional)", es:"Escriba su solicitud o cualquier detalle (opcional)"},
     detailsPhFb: {ar:"اكتب إيه حصل وامتى، لو حابب تضيف تفاصيل…", en:"Tell us what happened and when, if you'd like to add details…", es:"Cuéntenos qué ocurrió y cuándo, si desea añadir detalles…"},
@@ -988,8 +1145,76 @@
       var p = phs[j].getAttribute("data-" + lang + "-ph");
       if (p !== null) phs[j].setAttribute("placeholder", p);
     }
-    renderStars(); renderDepts(); renderIssues(); renderRequests(); renderModeTexts();
+    renderStars(); renderDepts(); renderIssues(); renderRequests(); renderModeTexts(); renderMenu();
   }
+
+
+  /* Restaurant/café menus: one language at a time, drinks once.
+     Prices from the hotel's own menu PDFs, incl. 12% service + taxes. */
+  var MENU_DATA = {"khatwatukum":[{"section":{"ar":"أطباق من البيت المصري","en":"Egyptian Traditional Cuisine","es":"Cocina tradicional egipcia"},"items":[{"name":{"ar":"فتة لحمة بالخل والثوم","en":"Lamb Fattah","es":"Fattah de cordero"},"desc":{"ar":"فتة مع صلصة الطماطم والثوم والخل وقطع اللحمة المحمرة","en":"Fattah with meat, tomato sauce, garlic and vinegar","es":"Fattah con carne, salsa de tomate, ajo y vinagre"},"price":550},{"name":{"ar":"فتة كوارع","en":"Kawarea Fattah","es":"Fattah de kawarea"},"desc":{"ar":"فتة مع الكوارع المخلية وصلصة الطماطم بالثوم","en":"Fattah with boneless kawarea, tomato sauce and garlic","es":"Fattah con kawarea deshuesada, salsa de tomate y ajo"},"price":550},{"name":{"ar":"فتة موزة","en":"Moza Fattah","es":"Fattah de jarrete de cordero"},"desc":{"ar":"فتة مع موزة ضأن وصلصة الطماطم بالثوم","en":"Fattah topped with lamb moza, tomato sauce and garlic","es":"Fattah con jarrete de cordero, salsa de tomate y ajo"},"price":850},{"name":{"ar":"بط مشوي","en":"Roasted Duck","es":"Pato asado"},"desc":{"ar":"نصف بطة مشوية في الفرن مع أرز بالزعفران وصوص الطماطم","en":"Half duck from the oven served with saffron rice and tomato sauce","es":"Medio pato al horno con arroz al azafrán y salsa de tomate"},"price":850},{"name":{"ar":"طاجن عكاوي","en":"Oxtail Tajin","es":"Tajín de rabo de toro"},"desc":{"ar":"عكاوي مع البصل يقدم مع الأرز الأبيض","en":"Oxtail cubes topped with onion. Served with white rice","es":"Rabo de toro con cebolla, servido con arroz blanco"},"price":750},{"name":{"ar":"طاجن لحمة بالبصل","en":"Meat Tajin With Onion","es":"Tajín de carne con cebolla"},"desc":{"ar":"طاجن لحمة مع البطاطس والبصل يقدم مع الأرز الأبيض","en":"Meat with potatoes & onion. Served with white rice","es":"Carne con patatas y cebolla, servida con arroz blanco"},"price":650},{"name":{"ar":"طاجن ورق عنب","en":"Vine leaves Tajin","es":"Tajín de hojas de parra"},"desc":{"ar":"ورق عنب مع الكوارع المخلية أو العكاوي","en":"Vine leaves with boneless kawarea or oxtail","es":"Hojas de parra con kawarea deshuesada o rabo de toro"},"price":650},{"name":{"ar":"طاجن مسقعة","en":"Moussaka Tajin","es":"Tajín de musaca"},"desc":{"ar":"شرائح الباذنجان والطماطم والفلفل الأخضر مع صوص الطماطم","en":"Slices of eggplant & tomato with green pepper & tomato sauce","es":"Rodajas de berenjena y tomate con pimiento verde y salsa de tomate"},"price":190},{"name":{"ar":"طاجن فريك","en":"Freek Taji","es":"Tajín de freekeh"},"desc":{"ar":"طاجن فريك سادة على الطريقة المصرية","en":"Egyptian style tajin","es":"Tajín de freekeh al estilo egipcio"},"price":190},{"name":{"ar":"طاجن بامية","en":"Okra Tajin","es":"Tajín de okra"},"desc":{"ar":"مكعبات لحم ضأن وبامية في صلصة الطماطم والأعشاب الشرقية، يقدم مع الأرز الأبيض","en":"Lamb cubes and okra cooked in tomato sauce & oriental herbs. Served with white rice","es":"Dados de cordero y okra en salsa de tomate y hierbas orientales, con arroz blanco"},"price":650},{"name":{"ar":"طاجن أرز معمر","en":"Egyptian Baked Rice","es":"Arroz egipcio al horno"},"desc":{"ar":"أرز معمر يقدم مع قشطة بلدي","en":"Oven baked rice with cream sauce","es":"Arroz al horno con crema"},"price":260},{"name":{"ar":"طاجن أرز معمر بالحمام","en":"Egyptian Baked Rice","es":"Arroz egipcio al horno con paloma"},"desc":{"ar":"أرز معمر يقدم بالحمام، واحدة حمام","en":"With pigeon (one piece)","es":"Con paloma (una pieza)"},"price":650},{"name":{"ar":"حمام محشي (واحدة)","en":"One Stuffed Pigeon","es":"Paloma rellena (una)"},"desc":{"ar":"حمام محشي بالأرز يقدم مع البطاطس المحمرة","en":"Served with French fries","es":"Servida con patatas fritas"},"price":420},{"name":{"ar":"حمام محشي (زوج)","en":"Two Stuffed Pigeons","es":"Palomas rellenas (dos)"},"desc":{"ar":"حمام محشي بالأرز يقدم مع البطاطس المحمرة","en":"Served with French fries","es":"Servidas con patatas fritas"},"price":780},{"name":{"ar":"ملوخية بالفراخ","en":"Molokhia With Chicken","es":"Molokhia con pollo"},"desc":{"ar":"ملوخية بالثوم على الطريقة المصرية مع قطع الدجاج","en":"Egyptian molokhiya with garlic and chicken","es":"Molokhia egipcia con ajo y pollo"},"price":280},{"name":{"ar":"ملوخية بالأرانب","en":"Molokhia With Rabbit","es":"Molokhia con conejo"},"desc":{"ar":"ملوخية بالثوم على الطريقة المصرية مع قطع الأرانب","en":"Egyptian molokhiya with garlic and rabbit","es":"Molokhia egipcia con ajo y conejo"},"price":460},{"name":{"ar":"ملوخية بالجمبري","en":"Molokhia With Shrimp","es":"Molokhia con gambas"},"desc":{"ar":"ملوخية بالثوم على الطريقة المصرية مع الجمبري","en":"Egyptian molokhiya with garlic and shrimp","es":"Molokhia egipcia con ajo y gambas"},"price":550},{"name":{"ar":"طاجن جمبري","en":"Shrimps Tajin","es":"Tajín de gambas"},"desc":{"ar":"طاجن جمبري يقدم مع الأرز وصوص الطماطم","en":"Served with rice and tomato sauce","es":"Servido con arroz y salsa de tomate"},"price":1150}]},{"section":{"ar":"مشويات قلعة محمد علي","en":"Mohamed Ali Citadel Grilled Food","es":"Parrilla de la Ciudadela de Mohamed Ali"},"items":[{"name":{"ar":"دجاج مشوي","en":"Grilled chicken","es":"Pollo a la parrilla"},"desc":{"ar":"نصف دجاجة مشوية متبلة مع صلصة الروزماري، تقدم مع البطاطس السوتيه والخضار المشوي","en":"Marinated half grilled chicken with rosemary sauce. Served with sautéed potatoes and grilled vegetables","es":"Medio pollo marinado a la parrilla con salsa de romero, patatas salteadas y verduras a la parrilla"},"price":480},{"name":{"ar":"كفتة مشوية","en":"Grilled kofta","es":"Kofta a la parrilla"},"desc":{"ar":"كفتة مشوية على الفحم تقدم مع أرز بالخلطة والخضار المشوي","en":"Served with khalta rice & grilled vegetables","es":"Servida con arroz khalta y verduras a la parrilla"},"price":420},{"name":{"ar":"كباب مشوي","en":"Grilled Kabab","es":"Kebab a la parrilla"},"desc":{"ar":"شيش كباب مشوي يقدم مع أرز بالخلطة والخضار المشوي","en":"Served with khalta rice & grilled vegetables","es":"Servido con arroz khalta y verduras a la parrilla"},"price":680}]},{"section":{"ar":"أطباق مميزة","en":"Specials","es":"Especialidades"},"items":[{"name":{"ar":"متر كفتة","en":"Meter Kofta","es":"Metro de kofta"},"desc":{"ar":"متر من الكفتة المشوية على الفحم يقدم مع سلطة الطحينة والخضار المشوي","en":"One meter of our homemade grilled kofta. Served with tehina salad and grilled vegetables","es":"Un metro de kofta casera a la parrilla, con ensalada de tahina y verduras a la parrilla"},"price":1100},{"name":{"ar":"طبلية سفير","en":"Tablya Safir","es":"Tablya Safir"},"desc":{"ar":"شوربة لسان عصفور، باذنجان مخلل، سلطة بلدي، سلطة دقوس وسلطة زبادي، بطة كاملة مشوية في الفرن مع أرز بسمتي وورق عنب محشي، وشاي مصري بالنعناع","en":"Orzo soup, pickled eggplants, oriental green salad, dakous and yogurt salad. Whole roasted duck from the oven on a bed of basmati rice and stuffed vine leaves. Egyptian tea with mint.","es":"Sopa de orzo, berenjenas encurtidas, ensalada verde oriental, dakous y ensalada de yogur. Pato entero asado al horno sobre arroz basmati y hojas de parra rellenas. Té egipcio con menta."},"price":2950},{"name":{"ar":"شبكة الصياد","en":"Shabaket Al Sayad","es":"Red del pescador"},"desc":{"ar":"جمبري، سمك، كابوريا، بلح البحر، كاليماري، طحينة، بابا غنوج وأرز أبيض","en":"Shrimps, fish, crab, mussels, calamari, tahina, baba ghanouj, and white rice","es":"Gambas, pescado, cangrejo, mejillones, calamares, tahina, baba ganush y arroz blanco"},"price":3400}]},{"section":{"ar":"أرز قصر السكاكيني","en":"Skakeni Palace Rice","es":"Arroz del Palacio Skakeni"},"items":[{"name":{"ar":"أرز بالشعرية","en":"Vermicelli rice","es":"Arroz con fideos"},"desc":{"ar":"","en":"","es":""},"price":90},{"name":{"ar":"أرز بالكبدة","en":"Rice with Liver","es":"Arroz con hígado"},"desc":{"ar":"","en":"","es":""},"price":220}]},{"section":{"ar":"الشوربة","en":"Soup","es":"Sopas"},"items":[{"name":{"ar":"شوربة حمام","en":"Pigeon Soup","es":"Sopa de paloma"},"desc":{"ar":"","en":"","es":""},"price":220},{"name":{"ar":"شوربة كوارع","en":"Kawara Soup","es":"Sopa de kawarea (manitas de ternera)"},"desc":{"ar":"","en":"","es":""},"price":220},{"name":{"ar":"شوربة عدس","en":"Lentil Soup","es":"Sopa de lentejas"},"desc":{"ar":"","en":"","es":""},"price":150},{"name":{"ar":"شوربة لسان عصفور","en":"Orzo Soup","es":"Sopa de orzo"},"desc":{"ar":"","en":"","es":""},"price":150}]},{"section":{"ar":"حلويات شجرة الدر","en":"Shagret El Dorr Dessert","es":"Postres Shagret El Dorr"},"items":[{"name":{"ar":"أم علي","en":"Om Ali","es":"Om Ali"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"أرز باللبن والمكسرات","en":"Rice Pudding With Nuts","es":"Arroz con leche y frutos secos"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"حلويات شرقية","en":"Oriental Pastry","es":"Dulces orientales"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"مهلبية بالمكسرات","en":"Mohalabia","es":"Muhalabia con frutos secos"},"desc":{"ar":"","en":"","es":""},"price":100},{"name":{"ar":"طاجن قرع عسل","en":"Pumpkin Gratin","es":"Gratinado de calabaza"},"desc":{"ar":"","en":"","es":""},"price":160}]},{"section":{"ar":"المقبلات","en":"Appetizers","es":"Entrantes"},"items":[{"name":{"ar":"مقبلات باردة","en":"Cold Appetizers","es":"Entrantes fríos"},"desc":{"ar":"سلطة بلدي، طحينة، طماطم مخللة، باذنجان مخلل، كشك ألماظية، بابا غنوج وبصارة","en":"Baladi salad, tehina, pickled tomato, pickled eggplant, keshk almazia, baba ghanouj & besara","es":"Ensalada baladi, tahina, tomate encurtido, berenjena encurtida, keshk almazia, baba ganush y besara"},"price":90},{"name":{"ar":"مقبلات ساخنة","en":"Hot Appetizers","es":"Entrantes calientes"},"desc":{"ar":"ورق عنب، ممبار، سجق مشوي، سجق بلدي حار وكبدة إسكندراني","en":"Vine leaves, mombar, grilled sausage, spicy baladi sausage & Egyptian style liver","es":"Hojas de parra, mombar, salchicha a la parrilla, salchicha baladi picante e hígado al estilo egipcio"},"price":140}]}],"corporate":[{"section":{"ar":"المقبلات والسلطات","en":"Appetizers & Salads","es":"Entrantes y ensaladas"},"items":[{"name":{"ar":"السلمون المدخن","en":"Smoked Salmon","es":"Salmón ahumado"},"desc":{"ar":"شرائح السلمون المدخن تقدم مع حلقات البصل والكابرز وصلصة الشبت وتوست ميلبا","en":"Smoked salmon, served with onion rings, capers, dill sauce, and melba toast","es":"Salmón ahumado con aros de cebolla, alcaparras, salsa de eneldo y tostada melba"},"price":650},{"name":{"ar":"جمبري كوكتيل","en":"Shrimp Cocktail","es":"Cóctel de gambas"},"desc":{"ar":"جمبري مسلوق مع صوص الكوكتيل","en":"Boiled shrimp topped with cocktail sauce","es":"Gambas cocidas con salsa cóctel"},"price":580},{"name":{"ar":"سلطة سيزر التقليدية","en":"Traditional Caesar Salad","es":"Ensalada César tradicional"},"desc":{"ar":"خس روماني مع صوص سيزر وقطع الخبز المحمص والأنشوجة وجبن البارميزان","en":"Lettuce tossed in our Caesar dressing topped with toasted croutons, anchovy and parmesan cheese","es":"Lechuga con aderezo César, picatostes, anchoas y parmesano"},"price":220},{"name":{"ar":"سلطة سيزر بالجمبري","en":"Shrimp Caesar Salad","es":"Ensalada César con gambas"},"desc":{"ar":"خس روماني بالجمبري مع صوص سيزر وقطع الخبز المحمص والأنشوجة وجبن البارميزان","en":"Lettuce tossed in our Caesar dressing topped with shrimps, anchovies, toasted croutons, and parmesan cheese","es":"Lechuga con aderezo César, gambas, anchoas, picatostes y parmesano"},"price":520},{"name":{"ar":"سلطة سيزر بالفراخ","en":"Chicken Caesar Salad","es":"Ensalada César con pollo"},"desc":{"ar":"خس روماني بالفراخ المشوية مع صوص سيزر وقطع الخبز المحمص وجبن البارميزان والأنشوجة","en":"Grilled chicken, lettuce tossed in our Caesar dressing topped with toasted croutons, parmesan cheese and anchovies","es":"Pollo a la parrilla y lechuga con aderezo César, picatostes, parmesano y anchoas"},"price":380},{"name":{"ar":"سلطة الجرجير مع الفراخ","en":"Chicken Arugula Salad","es":"Ensalada de rúcula con pollo"},"desc":{"ar":"مكعبات فراخ مع مشروم سوتيه وطماطم شيري وجبنة زرقاء وزيت زيتون وخل بلسميك","en":"Chicken cubes with sauteed mushrooms, cherry tomatoes, blue cheese, olive oil & balsamic vinegar","es":"Dados de pollo con champiñones salteados, tomates cherry, queso azul, aceite de oliva y vinagre balsámico"},"price":380},{"name":{"ar":"سلطة الخضروات الطازجة","en":"Garden Salad","es":"Ensalada de la huerta"},"desc":{"ar":"طماطم وخيار وخس وفلفل أخضر مع اختيارك من الصوص","en":"Tomato, cucumber, lettuce and green peppers, topped with your choice of dressing","es":"Tomate, pepino, lechuga y pimiento verde con el aderezo que elija"},"price":180},{"name":{"ar":"تشكيلة مقبلات باردة وساخنة","en":"Selection of Cold & Hot Mezzah","es":"Selección de mezzes fríos y calientes"},"desc":{"ar":"حمص بالطحينة، متبل، تبولة، زبادي بالخيار، سلطة بلدي، بابا غنوج، فتوش، ورق عنب، كبيبة، سمبوسك باللحم، سمبوسك بالجبن وأجنحة دجاج. اختيار ٢ ساخن و٦ بارد","en":"Hummus tahina, moutabal, tabbouleh, yogurt with cucumber, baladi salad, baba ghanouj, fattoush, vine leaves, kobeba, meat sambousek, cheese sambousek, and chicken wings. (Selections of 2 hot & 6 cold)","es":"Hummus con tahina, moutabal, tabulé, yogur con pepino, ensalada baladi, baba ganush, fattoush, hojas de parra, kibbeh, sambousek de carne y de queso y alitas de pollo. Selección de 2 calientes y 6 fríos"},"price":380},{"name":{"ar":"سلطة الكابريزي","en":"Insalata caprese","es":"Ensalada caprese"},"desc":{"ar":"جبنة موتزاريلا مع شرائح الطماطم الطازجة وزيت الزيتون البكر والريحان","en":"Mozzarella cheese and fresh tomato topped with virgin olive oil and fresh basil","es":"Mozzarella y tomate fresco con aceite de oliva virgen y albahaca fresca"},"price":280}]},{"section":{"ar":"السندوتشات","en":"Sandwiches","es":"Sándwiches"},"items":[{"name":{"ar":"ساندويتش برجر","en":"Burger Sandwich","es":"Sándwich de hamburguesa"},"desc":{"ar":"لحم أو فراخ. إضافة بيكون بقري أو أومليت أو جبنة أو مشروم بـ٤٠ جنيه للإضافة","en":"Beef or chicken. Add beef bacon, omelette, cheese, or mushrooms for an extra 40 EGP each","es":"De ternera o pollo. Añada beicon de ternera, tortilla, queso o champiñones por 40 EGP cada uno"},"price":350},{"name":{"ar":"كلوب ساندويتش","en":"Club Sandwich","es":"Sándwich club"},"desc":{"ar":"توست مع ديك رومي مدخن وبيض وطماطم وجبن وبيكون بقري، يقدم مع بطاطس مقلية وكول سلو ومخلل مشكل","en":"Toasted bread with smoked turkey, egg, tomatoes, cheese, beef bacon. Served with French fries, coleslaw & mixed pickles","es":"Pan tostado con pavo ahumado, huevo, tomate, queso y beicon de ternera. Con patatas fritas, ensalada de col y encurtidos"},"price":320},{"name":{"ar":"ساندويتش استيك","en":"Steak Sandwich","es":"Sándwich de filete"},"desc":{"ar":"استيك لحم بقري مشوي مع مشروم وبصل سوتيه وجبن مذاب في خبز فرنسي، يقدم مع بطاطس مقلية","en":"Grilled beef steak with sautéed mushrooms and onions, topped with melted cheese on French bread. Served with French fries","es":"Filete de ternera a la parrilla con champiñones y cebolla salteados y queso fundido en pan francés. Con patatas fritas"},"price":550},{"name":{"ar":"ساندويتش فراخ بانيه","en":"Chicken Fried Sandwich","es":"Sándwich de pollo empanado"},"desc":{"ar":"صدور دجاج بانيه مع طماطم وجبنة موتزاريلا، يقدم مع بطاطس مقلية وكول سلو","en":"Breaded chicken breast topped with tomato and mozzarella cheese. Served with French fries and coleslaw","es":"Pechuga de pollo empanada con tomate y mozzarella. Con patatas fritas y ensalada de col"},"price":380},{"name":{"ar":"كلوب ساندويتش نباتي","en":"Vegetarian Club Sandwich","es":"Sándwich club vegetariano"},"desc":{"ar":"ثلاث طبقات توست أبيض مع جبنة موتزاريلا وطماطم وفلفل أحمر وكوسة، يقدم مع بطاطس مقلية وكول سلو","en":"A triple decker of white toast with mozzarella cheese, tomato, red pepper, and zucchini. Served with French fries and coleslaw","es":"Triple sándwich de pan blanco con mozzarella, tomate, pimiento rojo y calabacín. Con patatas fritas y ensalada de col"},"price":280},{"name":{"ar":"خبز فرنسي كلاسيك","en":"Classic French baguette","es":"Baguette francesa clásica"},"desc":{"ar":"اختيارك من الدجاج المدخن أو التونة أو جبن الشيدر والإيمنتال، يقدم مع كول سلو وبطاطس مقلية","en":"Your choice of smoked chicken, tuna, cheddar and emmental cheese. Served with coleslaw and French fries","es":"A elegir: pollo ahumado, atún, queso cheddar y emmental. Con ensalada de col y patatas fritas"},"price":320},{"name":{"ar":"ساندويتش الفراخ المقرمشة","en":"Chicken Crispy Sandwich","es":"Sándwich de pollo crujiente"},"desc":{"ar":"فراخ مكسيكية مقرمشة تقدم مع بطاطس مقلية وكول سلو","en":"Mexican crispy chicken sandwich served with French fries and coleslaw","es":"Sándwich de pollo crujiente estilo mexicano con patatas fritas y ensalada de col"},"price":380},{"name":{"ar":"ساندويتش حواوشي","en":"Hawawshy Sandwich","es":"Sándwich hawawshi"},"desc":{"ar":"لحم بقري مفروم مع التوابل المصرية الخاصة في عيش بلدي، يقدم مع بطاطس مقلية ومخلل","en":"Minced beef mixed with a special Egyptian blend, stuffed inside bread. Served with French fries and pickles","es":"Ternera picada con mezcla especial de especias egipcias dentro de pan. Con patatas fritas y encurtidos"},"price":340},{"name":{"ar":"ساندويتش شاورما","en":"Shawarma Sandwich","es":"Sándwich de shawarma"},"desc":{"ar":"شاورما لحم أو فراخ، تقدم مع بطاطس مقلية ومخلل","en":"Beef or chicken shawarma. Served with French fries and pickles","es":"Shawarma de ternera o pollo. Con patatas fritas y encurtidos"},"price":380},{"name":{"ar":"بانيني روستيكو","en":"Rustico Panini Sandwich","es":"Panini rústico"},"desc":{"ar":"جبنة موتزاريلا وباذنجان روستو وطماطم وريحان، يقدم مع بطاطس مقلية","en":"Mozzarella cheese, roasted eggplants, tomato and basil. Served with French fries","es":"Mozzarella, berenjena asada, tomate y albahaca. Con patatas fritas"},"price":280}]},{"section":{"ar":"البيتزا","en":"Pizza","es":"Pizzas"},"items":[{"name":{"ar":"بيتزا أربع أجبان","en":"Pizza Quattro Formaggi","es":"Pizza cuatro quesos"},"desc":{"ar":"موتزاريلا وجبنة زرقاء وجبن ماعز وشيدر وطماطم وريحان","en":"Mozzarella, blue cheese, goat cheese, cheddar cheese, tomato and basil","es":"Mozzarella, queso azul, queso de cabra, cheddar, tomate y albahaca"},"price":380},{"name":{"ar":"بيتزا فواكه البحر","en":"Pizza Frutti Di Mare (Sea food)","es":"Pizza de mariscos"},"desc":{"ar":"جمبري وكاليماري وسمك أبيض وموتزاريلا وطماطم وأوريجانو","en":"Shrimps, calamari, white fish, mozzarella, tomato and oregano","es":"Gambas, calamares, pescado blanco, mozzarella, tomate y orégano"},"price":480},{"name":{"ar":"بيتزا كارباتشيو روكولا","en":"Pizza Carpaccio Rucola","es":"Pizza carpaccio con rúcula"},"desc":{"ar":"موتزاريلا وطماطم وجرجير وشرائح لحوم باردة","en":"Mozzarella cheese, tomato, arugula and sliced cold cuts","es":"Mozzarella, tomate, rúcula y lonchas de fiambre"},"price":380},{"name":{"ar":"بيتزا كواترو ستاجيوني","en":"Pizza Quattro Stagioni","es":"Pizza cuatro estaciones"},"desc":{"ar":"موتزاريلا وفلفل أخضر وخرشوف ومشروم وديك رومي مدخن","en":"Mozzarella cheese, green pepper, artichoke, mushroom and smoked turkey","es":"Mozzarella, pimiento verde, alcachofa, champiñones y pavo ahumado"},"price":380},{"name":{"ar":"بيتزا بالدجاج","en":"Pizza Con Pollo","es":"Pizza con pollo"},"desc":{"ar":"دجاج وطماطم وموتزاريلا، تقدم مع اختيارك من صوص الرانش أو الباربكيو","en":"Chicken, tomato & mozzarella. Served with your choice of ranch or BBQ sauce","es":"Pollo, tomate y mozzarella. Con salsa ranch o barbacoa a elegir"},"price":380}]},{"section":{"ar":"الطبق الرئيسي","en":"Main Course","es":"Platos principales"},"items":[{"name":{"ar":"جمبري مشوي","en":"Grilled Shrimps","es":"Gambas a la parrilla"},"desc":{"ar":"يقدم مع أرز أبيض وخضار سوتيه","en":"Served with white rice and vegetables","es":"Servidas con arroz blanco y verduras"},"price":1200},{"name":{"ar":"اسكالوب البتلو","en":"Veal Escalope","es":"Escalope de ternera"},"desc":{"ar":"لحم بتلو بانيه مقلي يقدم مع بطاطس مقلية وخضار","en":"Deep fried breaded veal escalope. Served with French fries and vegetables","es":"Escalope de ternera empanado y frito. Con patatas fritas y verduras"},"price":750},{"name":{"ar":"فيليه اللحم البقري المشوي","en":"Grilled Beef Tenderloin","es":"Solomillo de ternera a la parrilla"},"desc":{"ar":"مع اختيارك من صلصة الفلفل الأسود أو المشروم، يقدم مع بطاطس مهروسة وخضروات","en":"Grilled beef tenderloin topped with your choice of black pepper or mushroom sauce. Served with mashed potatoes and vegetables","es":"Solomillo a la parrilla con salsa de pimienta negra o de champiñones a elegir. Con puré de patatas y verduras"},"price":950},{"name":{"ar":"سلمون مشوي","en":"Grilled Salmon","es":"Salmón a la parrilla"},"desc":{"ar":"فيليه سلمون على سبانخ سوتيه مع صلصة الزبدة بالليمون وبطاطس مهروسة","en":"Grilled salmon fillet on a layer of sauteed spinach with lemon butter sauce and mashed potatoes","es":"Filete de salmón sobre espinacas salteadas con salsa de mantequilla y limón y puré de patatas"},"price":1200}]},{"section":{"ar":"المعكرونة","en":"Pasta","es":"Pastas"},"items":[{"name":{"ar":"معكرونة بولونيز","en":"Bolognese Pasta","es":"Pasta boloñesa"},"desc":{"ar":"لحم مفروم مع صلصة الطماطم وجبن البارميزان","en":"Minced beef with tomato topped with parmesan cheese","es":"Ternera picada con tomate y parmesano"},"price":380},{"name":{"ar":"معكرونة كون بولو","en":"Con Pollo Pasta","es":"Pasta con pollo"},"desc":{"ar":"صوص بيستو أبيض مع فراخ وطماطم شيري وجبن البارميزان","en":"White pesto sauce, chicken with cherry tomatoes, topped with parmesan cheese","es":"Salsa pesto blanca, pollo con tomates cherry y parmesano"},"price":380},{"name":{"ar":"معكرونة ألفريدو","en":"Alfredo Pasta","es":"Pasta Alfredo"},"desc":{"ar":"صوص مشروم بالكريمة مع فراخ وجبن البارميزان","en":"Served in mushroom cream sauce with chicken, topped with parmesan cheese","es":"En salsa de crema de champiñones con pollo y parmesano"},"price":380},{"name":{"ar":"معكرونة فواكه البحر","en":"Sea Food Pasta","es":"Pasta de mariscos"},"desc":{"ar":"جمبري وكاليماري وسمك أبيض مع صوص طماطم أو كريمة بالريحان وجبن البارميزان","en":"Shrimps, calamari, white fish with tomato or cream basil sauce and parmesan cheese","es":"Gambas, calamares y pescado blanco con salsa de tomate o crema de albahaca y parmesano"},"price":480}]}],"beverages":[{"section":{"ar":"القهوة المثلجة","en":"Iced Coffee","es":"Cafés fríos"},"items":[{"name":{"ar":"لاتيه مثلج","en":"Iced Latte","es":"Latte frío"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"شاي مثلج","en":"Iced Tea","es":"Té frío"},"desc":{"ar":"","en":"","es":""},"price":120},{"name":{"ar":"سبانيش لاتيه مثلج","en":"Iced Spanish Latte","es":"Latte español frío"},"desc":{"ar":"","en":"","es":""},"price":170},{"name":{"ar":"موكا بيضاء مثلجة","en":"Iced White Mocha","es":"Moca blanco frío"},"desc":{"ar":"","en":"","es":""},"price":190},{"name":{"ar":"كراميل فرابيه","en":"Caramel Frappe","es":"Frappé de caramelo"},"desc":{"ar":"","en":"","es":""},"price":170},{"name":{"ar":"لوتس فرابيه","en":"Lotus Frappe","es":"Frappé de Lotus"},"desc":{"ar":"","en":"","es":""},"price":190},{"name":{"ar":"ماتشا لاتيه مثلجة","en":"Iced Matcha Latte","es":"Latte de matcha frío"},"desc":{"ar":"","en":"","es":""},"price":190}]},{"section":{"ar":"المشروبات الساخنة","en":"Hot Drinks","es":"Bebidas calientes"},"items":[{"name":{"ar":"الشاي","en":"Tea","es":"Té"},"desc":{"ar":"شاي أسود، شاي أخضر، إنجليش بريكفاست، إيرل جراي","en":"Black Tea, Green Tea, English Breakfast, Earl Grey","es":"Té negro, té verde, English Breakfast, Earl Grey"},"price":100},{"name":{"ar":"أعشاب عطرية","en":"Herbal Tea","es":"Infusión de hierbas"},"desc":{"ar":"","en":"","es":""},"price":100},{"name":{"ar":"قهوة تركي","en":"Turkish Coffee","es":"Café turco"},"desc":{"ar":"","en":"","es":""},"price":140},{"name":{"ar":"قهوة تركي دبل","en":"Double Turkish Coffee","es":"Café turco doble"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"إسبريسو","en":"Espresso","es":"Espresso"},"desc":{"ar":"","en":"","es":""},"price":140},{"name":{"ar":"إسبريسو دبل","en":"Double Espresso","es":"Espresso doble"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"قهوة ماكياتو","en":"Macchiato","es":"Macchiato"},"desc":{"ar":"","en":"","es":""},"price":140},{"name":{"ar":"قهوة ماكياتو دبل","en":"Double Macchiato","es":"Macchiato doble"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"أمريكانو","en":"Americano","es":"Americano"},"desc":{"ar":"","en":"","es":""},"price":120},{"name":{"ar":"نسكافيه","en":"Nescafé","es":"Nescafé"},"desc":{"ar":"","en":"","es":""},"price":120},{"name":{"ar":"كابتشينو","en":"Cappuccino (Regular)","es":"Capuchino (normal)"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"كابتشينو دبل","en":"Cappuccino (Large)","es":"Capuchino (grande)"},"desc":{"ar":"","en":"","es":""},"price":180},{"name":{"ar":"كافيه لاتيه","en":"Caffè Latte","es":"Café latte"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"فلات وايت","en":"Flat White","es":"Flat white"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"كورتادو","en":"Cortado","es":"Cortado"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"قهوة V60","en":"V 60 Coffee","es":"Café V60"},"desc":{"ar":"","en":"","es":""},"price":180},{"name":{"ar":"سبانيش لاتيه","en":"Spanish Latte","es":"Latte español"},"desc":{"ar":"","en":"","es":""},"price":170},{"name":{"ar":"كافيه موكا بيضاء","en":"White Hot Mocha","es":"Moca blanco caliente"},"desc":{"ar":"","en":"","es":""},"price":190},{"name":{"ar":"قهوة عربية","en":"Arabic Coffee","es":"Café árabe"},"desc":{"ar":"","en":"","es":""},"price":390},{"name":{"ar":"هوت شوكليت","en":"Hot Chocolate","es":"Chocolate caliente"},"desc":{"ar":"","en":"","es":""},"price":160},{"name":{"ar":"ماتشا لاتيه","en":"Matcha Latte","es":"Latte de matcha"},"desc":{"ar":"","en":"","es":""},"price":190},{"name":{"ar":"هوت سايدر","en":"Hot Cider","es":"Sidra caliente"},"desc":{"ar":"","en":"","es":""},"price":170},{"name":{"ar":"إضافة نكهة للقهوة","en":"Add Flavour To Your Coffee","es":"Añadir sabor al café"},"desc":{"ar":"","en":"","es":""},"price":30},{"name":{"ar":"إضافة لبن نباتي","en":"Add Vegan Milk","es":"Añadir leche vegetal"},"desc":{"ar":"","en":"","es":""},"price":40}]},{"section":{"ar":"المشروبات الباردة","en":"Cold Drinks","es":"Bebidas frías"},"items":[{"name":{"ar":"سموذي","en":"Smoothies","es":"Smoothies"},"desc":{"ar":"مانجو، فراولة، ليمون بالنعناع","en":"Mango, Strawberry, Lemon Mint","es":"Mango, fresa, limón con menta"},"price":150},{"name":{"ar":"عصائر طازجة","en":"Fresh Juices","es":"Zumos naturales"},"desc":{"ar":"مانجو، فراولة، جوافة، برتقال","en":"Mango, Strawberry, Guava, Orange","es":"Mango, fresa, guayaba, naranja"},"price":150},{"name":{"ar":"عصير قصب","en":"Sugar cane Juice","es":"Zumo de caña de azúcar"},"desc":{"ar":"","en":"","es":""},"price":220},{"name":{"ar":"عصائر معلبة","en":"Canned Juices","es":"Zumos en lata"},"desc":{"ar":"مانجو، أناناس، جوافة، تفاح، برتقال","en":"Mango, Pineapple, Guava, Apple, Orange","es":"Mango, piña, guayaba, manzana, naranja"},"price":100},{"name":{"ar":"مشروبات غازية","en":"Soft Drinks","es":"Refrescos"},"desc":{"ar":"بيبسي، سفن أب، ميرندا، صودا، تونيك، بيريل، فيروز، دايت بيبسي، دايت سفن أب، كولا زيرو","en":"Pepsi, Sprite, Mirinda, Soda, Tonic, Birell, Fayrouz, Diet Pepsi, Diet 7Up, Cola Zero","es":"Pepsi, Sprite, Mirinda, soda, tónica, Birell, Fayrouz, Pepsi Diet, 7Up Diet, Cola Zero"},"price":120},{"name":{"ar":"ريد بول","en":"Red Bull","es":"Red Bull"},"desc":{"ar":"","en":"","es":""},"price":220},{"name":{"ar":"مياه معدنية حجم كبير","en":"Mineral Water Large","es":"Agua mineral grande"},"desc":{"ar":"","en":"","es":""},"price":100},{"name":{"ar":"مياه معدنية حجم صغير","en":"Mineral Water Small","es":"Agua mineral pequeña"},"desc":{"ar":"","en":"","es":""},"price":60},{"name":{"ar":"مياه فوارة","en":"Sparkling Water","es":"Agua con gas"},"desc":{"ar":"","en":"","es":""},"price":120}]},{"section":{"ar":"الموكيتيلات","en":"Mocktails","es":"Cócteles sin alcohol"},"items":[{"name":{"ar":"بينا كولادا زرقاء","en":"Blue Piña Colada","es":"Piña colada azul"},"desc":{"ar":"عصير أناناس، بلو كوراساو، نكهة جوز الهند","en":"Pineapple Juice, Blue Curaçao, Coconut Flavor","es":"Zumo de piña, curaçao azul, sabor a coco"},"price":220},{"name":{"ar":"موهيتو نكهات","en":"Flavored Mojito","es":"Mojito de sabores"},"desc":{"ar":"نعناع فريش، سيرب موهيتو، ليمون، صودا","en":"Fresh Mint, Mojito Syrup, Lemon, Club Soda","es":"Menta fresca, sirope de mojito, limón, soda"},"price":220},{"name":{"ar":"إسبريسو مارتيني","en":"Espresso Martini","es":"Espresso martini sin alcohol"},"desc":{"ar":"إسبريسو، صوص كراميل، ثلج","en":"Espresso Coffee, Caramel Sauce, Ice","es":"Café espresso, salsa de caramelo, hielo"},"price":220},{"name":{"ar":"بالمز بومنج","en":"Palm's Booming","es":"Palm's Booming"},"desc":{"ar":"أفوكادو، تمر، كاجو، حليب خالي الدسم","en":"Avocado, Dates, Cashew, and Skimmed Milk","es":"Aguacate, dátiles, anacardos y leche desnatada"},"price":220},{"name":{"ar":"صن شاين","en":"Sunshine","es":"Sunshine"},"desc":{"ar":"عصير ليمون، شراب الرمان، سبرايت","en":"Lime Juice, Grenadine Syrup & Sprite","es":"Zumo de lima, sirope de granadina y Sprite"},"price":220},{"name":{"ar":"فلوريدا","en":"Florida","es":"Florida"},"desc":{"ar":"عصير مانجو، جوافة، عصير فراولة","en":"Mango, Guava, Strawberry Juice","es":"Zumo de mango, guayaba y fresa"},"price":220},{"name":{"ar":"فيرجن ماري","en":"Virgin Mary","es":"Virgin Mary"},"desc":{"ar":"عصير طماطم، ملح، فلفل، عصير ليمون، صوص حار","en":"Tomato Juice, Salt, Pepper, Lemon Juice, Hot Sauce","es":"Zumo de tomate, sal, pimienta, zumo de limón, salsa picante"},"price":220}]}]};
+  var MENU_META = {
+    khatwatukum: {img:"menu-khatwatukum.jpg",
+      title:{ar:"خطوتكم عزيزة", en:"Khatwatukum Aziza", es:"Khatwatukum Aziza"},
+      sub:{ar:"مأكولات شرقية ومصرية. الأحد والاثنين من 2 ظهرًا إلى 11 مساءً، والثلاثاء إلى السبت من 2 ظهرًا إلى 1 صباحًا، والسهرة والشيشة من 10 مساءً.",
+           en:"Oriental and Egyptian cuisine. Sun & Mon 2:00–11:00 p.m., Tue to Sat 2:00 p.m.–1:00 a.m., entertainment and shisha from 10:00 p.m.",
+           es:"Cocina oriental y egipcia. Dom. y lun. de 14:00 a 23:00, de mar. a sáb. de 14:00 a 1:00, espectáculo y shisha desde las 22:00."}},
+    corporate: {img:"menu-cafes.jpg",
+      title:{ar:"الكافيهات واللونج", en:"Cafés & Lounge", es:"Cafeterías y lounge"},
+      sub:{ar:"كوربرت كافيه وبيانو لونج وكافيه حمام السباحة، منيو واحد. الكوربرت والبيانو مفتوحين 24 ساعة، وبلو بول يوميًا من 8 صباحًا إلى 12 منتصف الليل.",
+           en:"Corporate Café, Piano Lounge and the pool café — one menu. Corporate & Piano open 24 hours; Bleu Pool daily 8:00 a.m.–12:00 midnight.",
+           es:"Corporate Café, Piano Lounge y la cafetería de la piscina: un solo menú. Corporate y Piano abren las 24 horas; Bleu Pool todos los días de 8:00 a 24:00."}},
+    beverages: {img:"menu-beverages.jpg",
+      title:{ar:"المشروبات", en:"Beverages", es:"Bebidas"},
+      sub:{ar:"نفس المشروبات والأسعار في مطاعم وكافيهات الفندق وخدمة الغرف.",
+           en:"The same drinks and prices in the hotel restaurants, cafés and room service.",
+           es:"Las mismas bebidas y precios en los restaurantes, cafeterías y el servicio de habitaciones."}}
+  };
+  var openMenu = null;
+  function menuPrice(p){
+    return lang === "ar" ? p + " جنيه" : lang === "en" ? "EGP " + p : p + " EGP";
+  }
+  function renderMenu(){
+    var panel = $("menuPanel");
+    var btns = document.querySelectorAll(".menu-choice");
+    for (var i=0;i<btns.length;i++)
+      btns[i].setAttribute("aria-expanded", btns[i].getAttribute("data-menu") === openMenu ? "true" : "false");
+    if (!openMenu){ panel.hidden = true; panel.innerHTML = ""; return; }
+    var meta = MENU_META[openMenu];
+    var note = {ar:"الأسعار بالجنيه المصري وشاملة 12٪ خدمة والضرائب المطبقة. لو عندك حساسية من أكلة معينة، بلغ مدير المطعم قبل الطلب.",
+                en:"Prices in Egyptian pounds, including 12% service charge and applicable taxes. If you have a food allergy, please tell the restaurant manager before ordering.",
+                es:"Precios en libras egipcias, con 12 % de servicio e impuestos incluidos. Si tiene alguna alergia alimentaria, avise al gerente del restaurante antes de pedir."}[lang];
+    var out = '<div class="menu-head"><img src="' + meta.img + '" alt="" loading="lazy">'
+      + '<div class="menu-head-text"><b>' + esc(meta.title[lang]) + '</b><p>' + esc(meta.sub[lang]) + '</p></div></div>';
+    (MENU_DATA[openMenu] || []).forEach(function(sec){
+      out += '<div class="menu-section"><h4>' + esc(sec.section[lang]) + '</h4>';
+      sec.items.forEach(function(it){
+        out += '<div class="menu-item"><div class="mi-text"><b>' + esc(it.name[lang]) + '</b>'
+          + (it.desc && it.desc[lang] ? '<p>' + esc(it.desc[lang]) + '</p>' : '')
+          + '</div><span class="menu-price">' + esc(menuPrice(it.price)) + '</span></div>';
+      });
+      out += '</div>';
+    });
+    out += '<p class="menu-note">' + esc(note) + '</p>';
+    panel.innerHTML = out;
+    panel.hidden = false;
+  }
+  /* Guide: three closed rows (places / menus / TV channels), one open at a time. */
+  document.querySelectorAll(".guide-acc").forEach(function(acc){
+    acc.addEventListener("toggle", function(){
+      if (!acc.open) return;
+      document.querySelectorAll(".guide-acc").forEach(function(other){
+        if (other !== acc) other.open = false;
+      });
+    });
+  });
+  document.querySelectorAll(".menu-choice").forEach(function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-menu");
+      openMenu = openMenu === key ? null : key;
+      renderMenu();
+      if (openMenu) $("menuPanel").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
 
   $("room").addEventListener("input", function(){ this.classList.remove("invalid"); hideError(); });
   $("langAr").addEventListener("click", function(){ applyLang("ar"); });

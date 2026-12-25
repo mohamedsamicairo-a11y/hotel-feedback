@@ -189,7 +189,9 @@
   .guide-acc{margin-top:12px;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
   .guide-acc:first-child{margin-top:2px}
   .guide-acc .guide-floor:first-child{margin-top:6px}
-  .guide-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:17px 18px;font-size:18px;font-weight:800;color:var(--brand)}
+  .guide-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;font-size:17.5px;font-weight:800;color:var(--brand)}
+  .guide-acc>summary .acc-img{width:132px;height:100px;object-fit:cover;border-radius:14px;flex:none;display:block}
+  @media (max-width:520px){.guide-acc>summary{gap:10px;padding:11px;font-size:16.5px}.guide-acc>summary .acc-img{width:118px;height:92px}}
   .guide-acc>summary::-webkit-details-marker{display:none}
   .guide-acc>summary .acc-sub{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:1px}
   .guide-acc>summary .chev{margin-inline-start:auto;flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .2s}
@@ -560,6 +562,7 @@
       <div id="guideBox" hidden>
         <details class="guide-acc" id="placesAcc">
           <summary>
+            <img class="acc-img" src="guide-places.jpg" alt="">
             <span><span data-ar="أماكن الفندق ومواعيدها" data-en="Hotel Places &amp; Hours" data-es="Lugares y horarios del hotel">أماكن الفندق ومواعيدها</span>
             <span class="acc-sub" data-ar="الأدوار والخدمات" data-en="Floors and services" data-es="Plantas y servicios">الأدوار والخدمات</span></span>
             <span class="chev" aria-hidden="true">⌄</span>
@@ -651,6 +654,7 @@
 
         <details class="guide-acc" id="menuAcc">
           <summary>
+            <img class="acc-img" src="menu-khatwatukum.jpg" alt="">
             <span><span data-ar="منيو المطاعم والكافيهات" data-en="Restaurant &amp; Café Menus" data-es="Menús de restaurantes y cafeterías">منيو المطاعم والكافيهات</span>
             <span class="acc-sub" data-ar="الأصناف والأسعار" data-en="Items and prices" data-es="Platos y precios">الأصناف والأسعار</span></span>
             <span class="chev" aria-hidden="true">⌄</span>
@@ -679,6 +683,7 @@
 
         <details class="guide-acc" id="channelsAcc">
           <summary>
+            <img class="acc-img" src="guide-tv.jpg" alt="">
             <span><span data-ar="قنوات التلفزيون" data-en="TV Channels" data-es="Canales de TV">قنوات التلفزيون</span>
             <span class="acc-sub" data-ar="رقم القناة على الريموت" data-en="Channel number on the remote" data-es="Número del canal en el mando">رقم القناة على الريموت</span></span>
             <span class="chev" aria-hidden="true">⌄</span>
