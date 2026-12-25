@@ -358,6 +358,10 @@
   .dish p{color:#d9c6a8}
   .or-divider{color:#e8c98a}
   .or-divider::before,.or-divider::after{background:rgba(232,201,138,.35)}
+  .weekly-item p.night-day{color:#e8c98a;font-weight:800;margin-top:14px;font-size:15px}
+  .weekly-item p.night-day:first-of-type{margin-top:8px}
+  .weekly-item p.night-act{color:#fff8ea;margin-top:0}
+  .weekly-item p.night-time{margin-top:14px}
   #offersBox .booking-note{background:linear-gradient(180deg,#2e160a,#160b04);border:1px solid #8a5a2b;color:#e8c98a}
 </style>
 </head>
@@ -543,10 +547,13 @@
           <div class="weekly-list">
             <div class="weekly-item">
               <b data-ar="سهرات خطوتكم عزيزة" data-en="Khatwatukum Aziza Nights" data-es="Noches en Khatwatukum Aziza">سهرات خطوتكم عزيزة</b>
-              <p data-ar="الثلاثاء والأربعاء والسبت: تخت شرقي" data-en="Tuesday, Wednesday &amp; Saturday: Oriental Takht" data-es="Martes, miércoles y sábado: takht oriental">الثلاثاء والأربعاء والسبت: تخت شرقي</p>
-              <p data-ar="الخميس: مطربة وراقصة شرقية" data-en="Thursday: live singer &amp; belly dancer" data-es="Jueves: cantante en vivo y bailarina oriental">الخميس: مطربة وراقصة شرقية</p>
-              <p data-ar="الجمعة: مطربة" data-en="Friday: live singer" data-es="Viernes: cantante en vivo">الجمعة: مطربة</p>
-              <p data-ar="من 10 مساءً إلى 1 صباحًا، والشيشة متاحة من بداية السهرة" data-en="10:00 p.m.–1:00 a.m., shisha available from the start of the night" data-es="De 22:00 a 1:00, shisha desde el inicio de la noche">من 10 مساءً إلى 1 صباحًا، والشيشة متاحة من بداية السهرة</p>
+              <p class="night-day" data-ar="الثلاثاء والأربعاء والسبت" data-en="Tuesday, Wednesday &amp; Saturday" data-es="Martes, miércoles y sábado">الثلاثاء والأربعاء والسبت</p>
+              <p class="night-act" data-ar="تخت شرقي" data-en="Oriental Takht" data-es="Takht oriental">تخت شرقي</p>
+              <p class="night-day" data-ar="الخميس" data-en="Thursday" data-es="Jueves">الخميس</p>
+              <p class="night-act" data-ar="مطربة وراقصة شرقية" data-en="Live singer &amp; belly dancer" data-es="Cantante en vivo y bailarina oriental">مطربة وراقصة شرقية</p>
+              <p class="night-day" data-ar="الجمعة" data-en="Friday" data-es="Viernes">الجمعة</p>
+              <p class="night-act" data-ar="مطربة" data-en="Live singer" data-es="Cantante en vivo">مطربة</p>
+              <p class="night-time" data-ar="من 10 مساءً إلى 1 صباحًا، والشيشة متاحة من بداية السهرة" data-en="10:00 p.m.–1:00 a.m., shisha available from the start of the night" data-es="De 22:00 a 1:00, shisha desde el inicio de la noche">من 10 مساءً إلى 1 صباحًا، والشيشة متاحة من بداية السهرة</p>
             </div>
             <div class="weekly-item">
               <b data-ar="باربكيو بلو بول — كل جمعة" data-en="Bleu Pool BBQ — Every Friday" data-es="Barbacoa en Bleu Pool — cada viernes">باربكيو بلو بول — كل جمعة</b>
