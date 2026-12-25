@@ -253,6 +253,7 @@
   .prio.low{background:var(--ok-soft);color:var(--ok)}
   .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
   @media (min-width:560px){ .actions{grid-template-columns:1fr 1fr} }
+  .actions.single{grid-template-columns:1fr}
   .btn{
     min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);
     font-weight:700;padding:10px 16px;
@@ -579,8 +580,8 @@
           <div id="ticketRows"></div>
         </div>
 
-        <div class="actions">
-          <button type="button" class="btn primary" id="copyBtn">نسخ ملخص الملاحظة</button>
+        <div class="actions" id="successActions">
+          <button type="button" class="btn primary" id="copyBtn" hidden>نسخ ملخص الملاحظة</button>
           <button type="button" class="btn" id="againBtn">ملاحظة جديدة</button>
         </div>
         <p class="copied" id="copiedMsg"></p>
@@ -900,6 +901,12 @@
     $("details").setAttribute("placeholder", (isReq ? T.detailsPhReq : (dept === "restaurant" ? T.detailsPhRestaurant : T.detailsPhFb))[lang]);
     $("submitBtn").textContent = (isReq ? T.sendReqBtn : T.sendBtn)[lang];
     var sm = submittedMode || mode;
+    /* No copy-summary button on feedback: a guest who just complained
+       must not be handed a ready copy of the complaint to paste outside.
+       Positive guests keep "copy your comment" in the review invite.
+       Room requests keep their summary copy as the guest's own record. */
+    $("copyBtn").hidden = sm !== "request";
+    $("successActions").classList.toggle("single", sm !== "request");
     $("copyBtn").textContent = (sm === "request" ? T.copyReq : T.copyFb)[lang];
     $("againBtn").textContent = (sm === "request" ? T.againReq : T.againFb)[lang];
     if (submittedMode){
@@ -1040,6 +1047,8 @@
     $("successTitle").textContent = (isReq ? T.successReqTitle : T.successTitle)[lang];
     $("ticketTitle").textContent = (isReq ? T.ticketReqTitle : T.ticketTitle)[lang];
     $("successMsg").textContent = successMsg;
+    $("copyBtn").hidden = !isReq;
+    $("successActions").classList.toggle("single", !isReq);
     renderReviewInvite();
     $("ticketRows").innerHTML = rows.map(function(r){
       return '<div class="trow"><b>' + esc(r[0]) + "</b><span>" + r[1] + "</span></div>";
