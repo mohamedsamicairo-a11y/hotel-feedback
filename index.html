@@ -280,6 +280,11 @@
   .copy-comment-btn:active{transform:translateY(1px)}
   .copy-comment-msg{color:var(--ok);font-weight:700;margin:10px 0 0;font-size:15px}
   .copy-comment-msg.fail{color:var(--danger)}
+  /* Booking.com has no public write-a-review link: reviews are tied to a
+     Booking.com reservation and invited by Booking.com after check-out.
+     So this is a reminder line under the buttons, never a button. */
+  .review-invite p.booking-note{margin-top:16px;padding-top:14px;border-top:1px solid #c9dbe8;line-height:1.7}
+  .booking-note b{color:#003580}
 
   footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:34px}
   @media (prefers-reduced-motion: reduce){ *{transition:none!important;scroll-behavior:auto} }
@@ -573,6 +578,7 @@
               <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
             </a>
           </div>
+          <p class="booking-note" id="bookingNote"><b>حجزت عن طريق Booking.com؟</b><br>هتوصلك دعوة تقييم منهم بعد المغادرة، ويسعدنا تقييمك هناك كمان.</p>
         </div>
 
         <div class="ticket">
@@ -710,6 +716,9 @@
                       es:"Una reseña pública en Google o TripAdvisor ayuda a otros huéspedes a elegir Safir Hotel Cairo y significa mucho para nuestro equipo."},
     googleReview: {ar:"شارك تجربتك على Google", en:"Share your experience on Google", es:"Comparta su experiencia en Google"},
     tripAdvisorReview: {ar:"شارك تجربتك على TripAdvisor", en:"Share your experience on TripAdvisor", es:"Comparta su experiencia en TripAdvisor"},
+    bookingNote: {ar:"<b>حجزت عن طريق Booking.com؟</b><br>هتوصلك دعوة تقييم منهم بعد المغادرة، ويسعدنا تقييمك هناك كمان.",
+                  en:"<b>Booked through Booking.com?</b><br>They will send you a review invitation after check-out — we would love your review there too.",
+                  es:"<b>¿Reservó a través de Booking.com?</b><br>Recibirá su invitación para opinar después de la salida; nos encantaría su opinión allí también."},
     copyComment: {ar:"انسخ تعليقك", en:"Copy your comment", es:"Copie su comentario"},
     commentCopied: {ar:"اتنسخ، الصقه في مراجعتك", en:"Copied — paste it into your review", es:"Copiado: péguelo en su reseña"},
     commentCopyFail: {ar:"النسخ ما اشتغلش هنا، انسخ تعليقك من الملخص اللي تحت.", en:"Copy didn't work here — copy your comment from the summary below.", es:"La copia no funcionó aquí: copie su comentario del resumen siguiente."},
@@ -883,6 +892,7 @@
     $("reviewInviteMsg").textContent = T.reviewInviteMsg[lang];
     $("googleReviewBtn").textContent = T.googleReview[lang];
     $("tripAdvisorReviewBtn").textContent = T.tripAdvisorReview[lang];
+    $("bookingNote").innerHTML = T.bookingNote[lang];
     $("copyCommentLabel").textContent = T.copyComment[lang];
     var msg = $("copyCommentMsg");
     msg.hidden = !commentCopyState;
