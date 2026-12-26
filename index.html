@@ -1382,13 +1382,34 @@
     // though the email is sent. So send in no-cors mode and treat a
     // completed request as success; only a real network failure or the
     // timeout above rejects the promise and shows the error.
-    fetch("https://script.google.com/macros/s/AKfycbx2ckpbvtpErjTDoy-TAeVbUftmLQZvprPtpRxPQuA-BVKR4jC_MlBYX_OXv-EFEo8lPw/exec", {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload),
-      signal: controller ? controller.signal : undefined
-    }).then(function(){
+    var sendUrl = "https://script.google.com/macros/s/AKfycbx2ckpbvtpErjTDoy-TAeVbUftmLQZvprPtpRxPQuA-BVKR4jC_MlBYX_OXv-EFEo8lPw/exec";
+    var sendBody = JSON.stringify(payload);
+    function sendWithXhr(){
+      return new Promise(function(resolve, reject){
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", sendUrl, true);
+        xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+        xhr.timeout = 20000;
+        xhr.onload = function(){ resolve(); };
+        xhr.onerror = function(){ reject(new Error("xhr")); };
+        xhr.ontimeout = function(){ reject(new Error("timeout")); };
+        xhr.send(sendBody);
+      });
+    }
+    var sendPromise;
+    if (window.fetch){
+      var fetchOptions = {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: sendBody
+      };
+      if (controller) fetchOptions.signal = controller.signal;
+      sendPromise = fetch(sendUrl, fetchOptions).catch(function(){ return sendWithXhr(); });
+    } else {
+      sendPromise = sendWithXhr();
+    }
+    sendPromise.then(function(){
       successShown = true;
       $("feedbackForm").style.display = "none";
       document.querySelector("#formCard > h2").style.display = "none";
