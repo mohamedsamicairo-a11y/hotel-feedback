@@ -938,7 +938,7 @@
     errRequest: {ar:"اختار حاجة من الطلبات أو اكتب طلبك تحت الأول.", en:"Please pick an item above or write your request below first.", es:"Primero elija un artículo o escriba su solicitud abajo."},
     successTitle: {ar:"شكرًا ليك! وصلتنا ملاحظتك", en:"Thank you! We received your feedback", es:"¡Gracias! Recibimos su comentario"},
     successReqTitle: {ar:"شكرًا ليك! وصلنا طلبك", en:"Thank you! We received your request", es:"¡Gracias! Recibimos su solicitud"},
-    successReq: {ar:"طلبك وصل للقسم المسؤول وهيتنفذ في أقرب وقت. لو احتجت حاجة تانية، ابعت طلب جديد من هنا.", en:"Your request reached the responsible team and will be handled as soon as possible. Need anything else? Send a new request here.", es:"Su solicitud llegó al equipo responsable y se atenderá lo antes posible. Si necesita algo más, envíe una nueva solicitud aquí."},
+    successReq: {ar:"طلبك وصل للقسم المسؤول وهيتنفذ في أقرب وقت.", en:"Your request reached the responsible team and will be handled as soon as possible.", es:"Su solicitud llegó al equipo responsable y se atenderá lo antes posible."},
     ticketTitle: {ar:"ملخص ملاحظتك", en:"Your feedback summary", es:"Resumen de su comentario"},
     ticketReqTitle: {ar:"ملخص طلبك", en:"Your request summary", es:"Resumen de su solicitud"},
     rowRequests: {ar:"الطلبات", en:"Requested items", es:"Artículos solicitados"},
@@ -947,8 +947,8 @@
     prioReq: {ar:"طلب — تنفيذ في أقرب وقت", en:"Request — handled as soon as possible", es:"Solicitud — atención lo antes posible"},
     copyFb: {ar:"نسخ ملخص الملاحظة", en:"Copy feedback summary", es:"Copiar resumen del comentario"},
     copyReq: {ar:"نسخ ملخص الطلب", en:"Copy request summary", es:"Copiar resumen de la solicitud"},
-    againFb: {ar:"ملاحظة جديدة", en:"New feedback", es:"Nuevo comentario"},
-    againReq: {ar:"طلب جديد", en:"New request", es:"Nueva solicitud"},
+    againFb: {ar:"الرجوع للصفحة الرئيسية", en:"Back to home page", es:"Volver a la página principal"},
+    againReq: {ar:"الرجوع للصفحة الرئيسية", en:"Back to home page", es:"Volver a la página principal"},
     sendErrorReq: {ar:"حصلت مشكلة والطلب ما اتبعتش. اتأكد من الإنترنت ودوس إرسال تاني.", en:"Something went wrong and your request was not sent. Check your connection and tap send again.", es:"Algo salió mal y su solicitud no se envió. Compruebe su conexión y pulse enviar de nuevo."},
     summaryTitleReq: {ar:"طلب غرفة — فندق سفير القاهرة", en:"Room request — Safir Hotel Cairo", es:"Solicitud de habitación — Safir Hotel Cairo"},
     summaryTitle: {ar:"ملاحظة نزيل — فندق سفير القاهرة", en:"Guest feedback — Safir Hotel Cairo", es:"Comentario de huésped — Safir Hotel Cairo"}
@@ -1094,12 +1094,10 @@
     $("details").setAttribute("placeholder", (isReq ? T.detailsPhReq : (dept === "restaurant" ? T.detailsPhRestaurant : T.detailsPhFb))[lang]);
     $("submitBtn").textContent = (isReq ? T.sendReqBtn : T.sendBtn)[lang];
     var sm = submittedMode || mode;
-    /* No copy-summary button on feedback: a guest who just complained
-       must not be handed a ready copy of the complaint to paste outside.
-       Positive guests keep "copy your comment" in the review invite.
-       Room requests keep their summary copy as the guest's own record. */
-    $("copyBtn").hidden = sm !== "request";
-    $("successActions").classList.toggle("single", sm !== "request");
+    /* No copy-summary button: the summary and reference stay visible
+       on the success screen, so a copy button only adds clutter. */
+    $("copyBtn").hidden = true;
+    $("successActions").classList.add("single");
     $("copyBtn").textContent = (sm === "request" ? T.copyReq : T.copyFb)[lang];
     $("againBtn").textContent = (sm === "request" ? T.againReq : T.againFb)[lang];
     if (submittedMode){
@@ -1435,12 +1433,13 @@
     $("copyCommentMsg").hidden = true;
     $("copyCommentMsg").textContent = "";
     $("details").value = ""; $("room").value = ""; $("room").classList.remove("invalid");
-    renderStars(); renderDepts(); renderIssues(); renderRequests(); renderModeTexts(); hideError();
+    renderStars(); renderDepts(); renderIssues(); renderRequests(); hideError();
     $("success").className = "";
     $("feedbackForm").style.display = "";
     document.querySelector("#formCard > h2").style.display = "none";
     document.querySelector("#formCard > .sub").style.display = "none";
-    scrollToCard();
+    setMode("feedback");
+    window.scrollTo({top: 0, behavior: "instant"});
   });
 
   function scrollToCard(){
