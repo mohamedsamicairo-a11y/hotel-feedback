@@ -1308,7 +1308,7 @@
     $("successTitle").textContent = (isReq ? T.successReqTitle : T.successTitle)[lang];
     $("ticketTitle").textContent = (isReq ? T.ticketReqTitle : T.ticketTitle)[lang];
     $("successMsg").textContent = successMsg;
-    $("copyBtn").hidden = !isReq;
+    $("copyBtn").hidden = true;
     $("successActions").classList.toggle("single", !isReq);
     renderReviewInvite();
     $("ticketRows").innerHTML = rows.map(function(r){
