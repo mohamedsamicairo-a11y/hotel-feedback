@@ -127,10 +127,11 @@
   .error.show{display:block}
   .submit{
     width:100%;min-height:56px;border:0;border-radius:14px;font-size:18px;font-weight:700;
-    background:var(--brand);color:#fff;
-    box-shadow:0 10px 24px rgba(74,79,84,.28);
+    background:#15803d;color:#fff;
+    box-shadow:0 10px 24px rgba(21,128,61,.35);
   }
-  .submit:active{transform:translateY(1px)}
+  .submit:active{background:#166534;transform:translateY(1px)}
+  .submit:focus-visible{outline:3px solid #86efac;outline-offset:2px}
   .submit[disabled]{opacity:.65;cursor:wait}
   .privacy{color:var(--muted);font-size:13px;text-align:center;margin:12px 0 0}
   [hidden]{display:none!important}
@@ -166,6 +167,29 @@
   .prio.req{background:var(--accent-soft);color:var(--accent)}
 
 
+
+
+  /* Housekeeping / maintenance sections inside room requests */
+  .req-section{border:1.5px solid var(--line);border-radius:16px;background:var(--surface-2);margin-top:12px;overflow:hidden}
+  .req-section-head{width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:14px 16px;text-align:start;min-height:68px;color:var(--ink)}
+  .req-section-head[aria-expanded="true"]{background:var(--accent-soft)}
+  .rs-icon{width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+  .rs-icon svg{width:25px;height:25px;color:var(--accent)}
+  .rs-text{flex:1;display:flex;flex-direction:column;line-height:1.4;min-width:0}
+  .rs-text b{font-size:17.5px;font-weight:800}
+  .rs-text small{color:var(--muted);font-size:13px}
+  .rs-count{background:#15803d;color:#fff;border-radius:999px;min-width:27px;height:27px;line-height:27px;text-align:center;font-weight:800;font-size:14px;padding:0 8px;flex:none}
+  .rs-chev{width:22px;height:22px;color:var(--muted);flex:none;transition:transform .2s ease}
+  .req-section-head[aria-expanded="true"] .rs-chev{transform:rotate(180deg)}
+  .req-section-panel{padding:6px 14px 16px}
+  .req-group-sub{margin:4px 0 12px;color:var(--muted);font-size:14px}
+  .maint-note{margin:10px 0 0;background:var(--warn-soft);border:1px solid #ecd9a0;color:#6b4e00;border-radius:12px;padding:10px 13px;font-size:14px;font-weight:600}
+  .numbers{margin-top:26px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:16px;padding:16px 14px 14px}
+  .numbers h3{margin:0 0 6px;font-size:16.5px;font-weight:800;text-align:center;line-height:1.55}
+  .call-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:8px;font-weight:600;font-size:15.5px}
+  .call-num{white-space:nowrap;color:var(--accent);font-weight:800}
+  .call-num bdi{direction:ltr;unicode-bidi:isolate}
+  @media (prefers-reduced-motion:reduce){ .rs-chev{transition:none} }
 
   /* Guest guide: places and hours by elevator floor */
   .test-banner{margin:14px auto 0;width:min(1120px,calc(100% - 32px));background:#fff3cd;border:1px solid #e3c878;color:#664d03;border-radius:14px;padding:10px 14px;text-align:center;font-weight:700}
@@ -402,7 +426,7 @@
         <div class="mode-row">
         <button type="button" class="mode-btn" id="modeRequest" role="tab" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h16"/><path d="M6 18.5a6 6 0 0 1 12 0"/><path d="M12 12.5V10"/><circle cx="12" cy="8.2" r="1.4"/></svg>
-          <span class="mt"><b data-ar="اطلب لغرفتك" data-en="Room request" data-es="Pida para su habitación">اطلب لغرفتك</b><small data-ar="فوط، تنضيف…" data-en="Towels, cleaning…" data-es="Toallas, limpieza…">فوط، تنضيف…</small></span>
+          <span class="mt"><b data-ar="اطلب لغرفتك" data-en="Room request" data-es="Pida para su habitación">اطلب لغرفتك</b><small data-ar="فوط، تنضيف، صيانة…" data-en="Towels, cleaning, maintenance…" data-es="Toallas, limpieza, mantenimiento…">فوط، تنضيف، صيانة…</small></span>
         </button>
         <button type="button" class="mode-btn" id="modeOffers" role="tab" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5V20h14v-7.5"/><path d="M3.5 8.5h17v4h-17z"/><path d="M12 8.5V20"/><path d="M12 8.5c-3.6.2-4.6-1.6-3.9-3.2.6-1.4 3-1 3.9 3.2zm0 0c3.6.2 4.6-1.6 3.9-3.2-.6-1.4-3-1-3.9 3.2z"/></svg>
@@ -436,8 +460,41 @@
 
         <fieldset id="requestBox" hidden>
           <legend><span class="step">1</span><span data-ar="محتاج إيه في غرفتك؟" data-en="What do you need in your room?" data-es="¿Qué necesita en su habitación?">محتاج إيه في غرفتك؟</span></legend>
-          <div class="req-grid" id="requestChips"></div>
-          <p class="hint" data-ar="تقدر تختار أكتر من حاجة، واكتب أي تفاصيل تحت." data-en="You can pick more than one item, and add any details below." data-es="Puede elegir más de un artículo y añadir detalles abajo.">تقدر تختار أكتر من حاجة، واكتب أي تفاصيل تحت.</p>
+          <div class="req-section">
+            <button type="button" class="req-section-head" id="houseToggle" aria-expanded="false" aria-controls="housePanel">
+              <span class="rs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.2 3.8L16 9l-3.8 1.2L11 14l-1.2-3.8L6 9l3.8-1.2z"/><path d="M18.5 14.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/></svg></span>
+              <span class="rs-text"><b data-ar="الهاوس كيبينج" data-en="Housekeeping" data-es="Servicio de limpieza">الهاوس كيبينج</b><small data-ar="فوط، تنضيف الغرفة، مخدة زيادة…" data-en="Towels, room cleaning, extra pillow…" data-es="Toallas, limpieza, almohada extra…">فوط، تنضيف الغرفة، مخدة زيادة…</small></span>
+              <span class="rs-count" id="houseCount" hidden></span>
+              <svg class="rs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="req-section-panel" id="housePanel" hidden>
+              <div class="req-grid" id="requestChips"></div>
+              <p class="hint" data-ar="تقدر تختار أكتر من حاجة، واكتب أي تفاصيل تحت." data-en="You can pick more than one item, and add any details below." data-es="Puede elegir más de un artículo y añadir detalles abajo.">تقدر تختار أكتر من حاجة، واكتب أي تفاصيل تحت.</p>
+            </div>
+          </div>
+
+          <div class="req-section">
+            <button type="button" class="req-section-head" id="maintToggle" aria-expanded="false" aria-controls="maintPanel">
+              <span class="rs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span>
+              <span class="rs-text"><b data-ar="الصيانة" data-en="Maintenance" data-es="Mantenimiento">الصيانة</b><small data-ar="تكييف، كهرباء، سباكة…" data-en="Air conditioning, electricity, plumbing…" data-es="Aire acondicionado, electricidad, fontanería…">تكييف، كهرباء، سباكة…</small></span>
+              <span class="rs-count" id="maintCount" hidden></span>
+              <svg class="rs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="req-section-panel" id="maintPanel" hidden>
+              <p class="req-group-sub" data-ar="في حاجة مش شغالة في الغرفة؟ اختارها واكتب تفاصيلها تحت." data-en="Something not working in your room? Pick it and add the details below." data-es="¿Algo no funciona en su habitación? Elíjalo y añada los detalles abajo.">في حاجة مش شغالة في الغرفة؟ اختارها واكتب تفاصيلها تحت.</p>
+              <div class="req-grid" id="maintenanceChips"></div>
+            </div>
+          </div>
+
+          <div class="numbers">
+            <h3 data-ar="يمكنك الطلب هنا أو الاتصال عبر الأرقام" data-en="You can order here or call using these numbers" data-es="Puede pedir aquí o llamar a estos números">يمكنك الطلب هنا أو الاتصال عبر الأرقام</h3>
+            <div class="call-row"><span data-ar="الريسبشن والاستفسارات" data-en="Reception &amp; inquiries" data-es="Recepción y consultas">الريسبشن والاستفسارات</span><span class="call-num"><span data-ar="اتصل" data-en="Call" data-es="Llame">اتصل</span> 📞 <bdi>0</bdi></span></div>
+            <div class="call-row"><span data-ar="الصيانة" data-en="Maintenance" data-es="Mantenimiento">الصيانة</span><span class="call-num"><span data-ar="اتصل" data-en="Call" data-es="Llame">اتصل</span> 📞 <bdi>2555</bdi></span></div>
+            <div class="call-row"><span data-ar="التنظيف" data-en="Housekeeping" data-es="Limpieza">التنظيف</span><span class="call-num"><span data-ar="اتصل" data-en="Call" data-es="Llame">اتصل</span> 📞 <bdi>63</bdi></span></div>
+            <div class="call-row"><span data-ar="الغسيل والكي" data-en="Laundry &amp; ironing" data-es="Lavandería y planchado">الغسيل والكي</span><span class="call-num"><span data-ar="اتصل" data-en="Call" data-es="Llame">اتصل</span> 📞 <bdi>64</bdi></span></div>
+            <div class="call-row"><span data-ar="خدمة الحقائب" data-en="Luggage service" data-es="Servicio de equipaje">خدمة الحقائب</span><span class="call-num"><span data-ar="اتصل" data-en="Call" data-es="Llame">اتصل</span> 📞 <bdi>65</bdi></span></div>
+            <div class="call-row"><span data-ar="الروم سيرفس" data-en="Room service" data-es="Servicio a la habitación">الروم سيرفس</span><span class="call-num"><span data-ar="اتصل" data-en="Call" data-es="Llame">اتصل</span> 📞 <bdi>61</bdi></span></div>
+          </div>
         </fieldset>
 
         <div style="margin-bottom:18px">
@@ -877,6 +934,21 @@
      icon:'<path d="M12 20h8"/><path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/>'}
   ];
 
+  var MAINTENANCE = [
+    {key:"maint_ac", ar:"التكييف", en:"Air conditioning", es:"Aire acondicionado",
+     icon:'<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>'},
+    {key:"maint_plumbing", ar:"السباكة", en:"Plumbing", es:"Fontanería",
+     icon:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 1 1-12 0c0-3.5 3-7 6-11z"/>'},
+    {key:"maint_electric", ar:"الكهرباء", en:"Electricity", es:"Electricidad",
+     icon:'<path d="M13 2L4.5 13.5H11L9.8 22 19 10h-6.5z"/>'},
+    {key:"maint_lighting", ar:"الإضاءة", en:"Lighting", es:"Iluminación",
+     icon:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>'},
+    {key:"maint_door_lock", ar:"قفل الباب لا يعمل بعد تغيير الكارت من الريسبشن", en:"Door lock doesn't work after changing the card at reception", es:"La cerradura no funciona después de cambiar la tarjeta en recepción",
+     icon:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'},
+    {key:"maint_other", ar:"أخرى", en:"Other", es:"Otro",
+     icon:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/>'}
+  ];
+
   var T = {
     starLabels: {
       ar: ["", "سيئة جدًا", "سيئة", "مقبولة", "جيدة", "ممتازة"],
@@ -1034,7 +1106,12 @@
 
   function requestNameIn(key, l){
     for (var i=0;i<REQUESTS.length;i++) if (REQUESTS[i].key===key) return REQUESTS[i][l];
+    for (var j=0;j<MAINTENANCE.length;j++) if (MAINTENANCE[j].key===key) return MAINTENANCE[j][l];
     return key;
+  }
+  function isMaintenanceKey(key){
+    for (var i=0;i<MAINTENANCE.length;i++) if (MAINTENANCE[i].key===key) return true;
+    return false;
   }
 
   function renderRequests(){
@@ -1049,10 +1126,40 @@
       b.querySelector("span").textContent = r[lang];
       b.addEventListener("click", function(){
         if (requests[r.key]) delete requests[r.key]; else requests[r.key] = true;
-        renderRequests(); hideError();
+        renderRequests(); renderMaintenance(); hideError();
       });
       box.appendChild(b);
     });
+  }
+
+  function updateSectionCounts(){
+    var house = 0, maint = 0;
+    Object.keys(requests).forEach(function(k){
+      if (isMaintenanceKey(k)) maint++; else house++;
+    });
+    var hc = $("houseCount"), mc = $("maintCount");
+    if (hc){ hc.hidden = house === 0; hc.textContent = house; }
+    if (mc){ mc.hidden = maint === 0; mc.textContent = maint; }
+  }
+
+  function renderMaintenance(){
+    var box = $("maintenanceChips");
+    if (!box) return;
+    box.innerHTML = "";
+    MAINTENANCE.forEach(function(r){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "req-tile";
+      b.setAttribute("aria-pressed", requests[r.key] ? "true" : "false");
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + r.icon + '</svg><span></span>';
+      b.querySelector("span").textContent = r[lang];
+      b.addEventListener("click", function(){
+        if (requests[r.key]) delete requests[r.key]; else requests[r.key] = true;
+        renderRequests(); renderMaintenance(); hideError();
+      });
+      box.appendChild(b);
+    });
+    updateSectionCounts();
   }
 
   function successMessageFor(){
@@ -1162,7 +1269,7 @@
       var p = phs[j].getAttribute("data-" + lang + "-ph");
       if (p !== null) phs[j].setAttribute("placeholder", p);
     }
-    renderStars(); renderDepts(); renderIssues(); renderRequests(); renderModeTexts(); renderMenu();
+    renderStars(); renderDepts(); renderIssues(); renderRequests(); renderMaintenance(); renderModeTexts(); renderMenu();
   }
 
 
@@ -1239,6 +1346,16 @@
   $("langEs").addEventListener("click", function(){ applyLang("es"); });
   $("modeFeedback").addEventListener("click", function(){ setMode("feedback"); });
   $("modeRequest").addEventListener("click", function(){ setMode("request"); });
+
+  [["houseToggle", "housePanel"], ["maintToggle", "maintPanel"]].forEach(function(pair){
+    var head = $(pair[0]), panel = $(pair[1]);
+    if (!head || !panel) return;
+    head.addEventListener("click", function(){
+      var open = head.getAttribute("aria-expanded") === "true";
+      head.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.hidden = open;
+    });
+  });
   $("modeOffers").addEventListener("click", function(){ setMode("offers"); });
   $("modeGuide").addEventListener("click", function(){ setMode("guide"); });
 
@@ -1326,7 +1443,13 @@
     var guestLang = lang === "es" ? "الإسبانية" : lang === "en" ? "الإنجليزية" : "العربية";
     if (isReq){
       var reqNamesAr = reqKeys.map(function(k){ return requestNameIn(k, "ar"); });
-      subject = "🔔 طلب غرفة — " + roomPart + " — " + (reqNamesAr.length ? reqNamesAr.join("، ") : "طلب مكتوب من النزيل");
+      var hasMaint = reqKeys.some(isMaintenanceKey);
+      var hasHouse = reqKeys.some(function(k){ return !isMaintenanceKey(k); });
+      var reqDept = hasMaint && hasHouse ? "الهاوس كيبنج والصيانة — طلبات الغرف"
+                  : hasMaint ? "الصيانة — طلبات الغرف"
+                  : "الهاوس كيبنج — طلبات الغرف";
+      subject = (hasMaint && !hasHouse ? "🔧 طلب صيانة — " : hasMaint ? "🔔 طلب غرفة وصيانة — " : "🔔 طلب غرفة — ")
+        + roomPart + " — " + (reqNamesAr.length ? reqNamesAr.join("، ") : "طلب مكتوب من النزيل");
       payload = {
         "_subject": subject,
         "_template": "table",
@@ -1334,7 +1457,7 @@
         "نوع الرسالة": "طلب غرفة",
         "الأولوية": T.prioReq.ar,
         "التقييم": "—",
-        "القسم": "الهاوس كيبنج — طلبات الغرف",
+        "القسم": reqDept,
         "الموضوع": reqNamesAr.length ? reqNamesAr.join("، ") : "طلب مكتوب من النزيل",
         "رقم الغرفة": room,
         "ملاحظة النزيل": details || "—",
@@ -1433,7 +1556,7 @@
     $("copyCommentMsg").hidden = true;
     $("copyCommentMsg").textContent = "";
     $("details").value = ""; $("room").value = ""; $("room").classList.remove("invalid");
-    renderStars(); renderDepts(); renderIssues(); renderRequests(); hideError();
+    renderStars(); renderDepts(); renderIssues(); renderRequests(); renderMaintenance(); hideError();
     $("success").className = "";
     $("feedbackForm").style.display = "";
     document.querySelector("#formCard > h2").style.display = "none";
@@ -1484,7 +1607,7 @@
     });
   });
 
-  renderStars(); renderDepts(); renderIssues(); renderRequests(); renderModeTexts();
+  renderStars(); renderDepts(); renderIssues(); renderRequests(); renderMaintenance(); renderModeTexts();
   try {
     var initialTab = new URLSearchParams(window.location.search).get("tab");
     if (["feedback","request","offers","guide"].indexOf(initialTab) !== -1) {
